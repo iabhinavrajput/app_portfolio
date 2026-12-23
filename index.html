@@ -4,7 +4,11 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Abhinav</title>
+    <title>Abhinav Rajput | DevOps, Flutter and Backend</title>
+    <meta
+      name="description"
+      content="Abhinav Rajput, DevOps: Kubernetes, Terraform, CI/CD and GitOps. I also build Flutter apps and Node.js backends. Projects with measured results."
+    />
 
     <!--
     - favicon
@@ -111,7 +115,7 @@
           <div class="info-content">
             <h1 class="name" title="Abhinav">Abhinav</h1>
 
-            <p class="title">App developer</p>
+            <p class="title">DevOps | Flutter | Backend</p>
           </div>
 
           <button class="info_more-btn" data-sidebar-btn>
@@ -259,10 +263,16 @@
 
           <section class="about-text">
             <p>
-              Hello! I'm Abhinav Rajput, and I am an app developer with a strong
-              background in computer science and information technology from Dr.
-              A.P.J. Abdul Kalam Technical University. I specialize in the
-              Flutter framework. My background includes developing news
+              Hello! I'm Abhinav Rajput. I build the path from a commit to a
+              running app: tested, scanned and signed images, Kubernetes, GitOps
+              and infrastructure as code. I also build the apps themselves in
+              Flutter, Node.js and Django, so I know both sides of a release.
+            </p>
+            <p>
+              I have a strong background in computer science and information
+              technology from Dr. A.P.J. Abdul Kalam Technical University. In
+              mobile development I specialize in the Flutter framework. My
+              background includes developing news
               aggregation apps like "Daily Layers," as well as working on
               flagship initiatives for Savin Innovation Labs and Future Fin
               Academy. I've gained expertise in C++, Dart, Firebase, and Git
@@ -291,41 +301,35 @@
               <li class="service-item">
                 <div class="service-icon-box">
                   <img
-                    src="./assets/images/icon-design.svg
-                "
-                    alt="design icon"
+                    src="./assets/images/icon-pipeline.svg"
+                    alt="pipeline icon"
                     width="40"
                   />
                 </div>
-
                 <div class="service-content-box">
-                  <h4 class="h4 service-item-title">Web design</h4>
-
+                  <h4 class="h4 service-item-title">CI/CD and security</h4>
                   <p class="service-item-text">
-                    The most modern and high-quality design made at a
-                    professional level.
+                    Pipelines that test, scan and sign every image before it can
+                    be released.
                   </p>
                 </div>
               </li>
-
               <li class="service-item">
                 <div class="service-icon-box">
                   <img
-                    src="./assets/images/icon-dev.svg"
-                    alt="Web development icon"
+                    src="./assets/images/icon-cluster.svg"
+                    alt="cluster icon"
                     width="40"
                   />
                 </div>
-
                 <div class="service-content-box">
-                  <h4 class="h4 service-item-title">Web development</h4>
-
+                  <h4 class="h4 service-item-title">Kubernetes and GitOps</h4>
                   <p class="service-item-text">
-                    High-quality development of sites at the professional level.
+                    Environments run from Git, with canary releases that take
+                    themselves back.
                   </p>
                 </div>
               </li>
-
               <li class="service-item">
                 <div class="service-icon-box">
                   <img
@@ -334,34 +338,138 @@
                     width="40"
                   />
                 </div>
-
                 <div class="service-content-box">
                   <h4 class="h4 service-item-title">Mobile apps</h4>
-
                   <p class="service-item-text">
                     Professional development of applications for iOS and
                     Android.
                   </p>
                 </div>
               </li>
-
               <li class="service-item">
                 <div class="service-icon-box">
                   <img
-                    src="./assets/images/icon-photo.svg"
-                    alt="camera icon"
+                    src="./assets/images/icon-dev.svg"
+                    alt="Web development icon"
                     width="40"
                   />
                 </div>
-
                 <div class="service-content-box">
-                  <h4 class="h4 service-item-title">Photography</h4>
-
+                  <h4 class="h4 service-item-title">Backend and web</h4>
                   <p class="service-item-text">
-                    I make high-quality photos of any category at a professional
-                    level.
+                    APIs and web apps with Node.js, Express, Django and React.
                   </p>
                 </div>
+              </li>
+            </ul>
+          </section>
+
+          <!--
+          - measured results
+        -->
+          <section class="service">
+            <h3 class="h3 service-title">Measured results</h3>
+            <p class="results-note">
+              Measured on a local three-node Kubernetes cluster under live
+              traffic.
+            </p>
+            <ul class="service-list">
+              <li class="service-item result-item">
+                <data class="result-value" value="21">21 s</data>
+                <div class="service-content-box">
+                  <h4 class="h4 service-item-title">Broken version taken back</h4>
+                  <p class="service-item-text">The release stopped by itself. 2% of requests failed and no saved entry was lost.</p>
+                </div>
+              </li>
+              <li class="service-item result-item">
+                <data class="result-value" value="23">23 s</data>
+                <div class="service-content-box">
+                  <h4 class="h4 service-item-title">Good version live</h4>
+                  <p class="service-item-text">0 of 1,876 requests failed during the release.</p>
+                </div>
+              </li>
+              <li class="service-item result-item">
+                <data class="result-value" value="0">0</data>
+                <div class="service-content-box">
+                  <h4 class="h4 service-item-title">Pod deleted</h4>
+                  <p class="service-item-text">0 of 360 requests failed while it was replaced.</p>
+                </div>
+              </li>
+              <li class="service-item result-item">
+                <data class="result-value" value="0">0</data>
+                <div class="service-content-box">
+                  <h4 class="h4 service-item-title">Machine drained</h4>
+                  <p class="service-item-text">0 of 792 requests failed while its pods moved.</p>
+                </div>
+              </li>
+            </ul>
+          </section>
+
+          <!--
+          - skills
+        -->
+          <section class="skill">
+            <h3 class="h3 skills-title">My skills</h3>
+            <ul class="skills-list skills-groups content-card">
+              <li class="skills-item">
+                <h4 class="h4 skills-group">Containers and Kubernetes</h4>
+                <ul class="tag-list">
+                  <li>Docker</li>
+                  <li>Docker Compose</li>
+                  <li>Kubernetes</li>
+                  <li>Helm</li>
+                  <li>Kustomize</li>
+                  <li>Argo CD</li>
+                  <li>Argo Rollouts</li>
+                  <li>kind</li>
+                </ul>
+              </li>
+              <li class="skills-item">
+                <h4 class="h4 skills-group">CI/CD and security</h4>
+                <ul class="tag-list">
+                  <li>Git</li>
+                  <li>GitHub Actions</li>
+                  <li>SonarQube</li>
+                  <li>Trivy</li>
+                  <li>Cosign</li>
+                </ul>
+              </li>
+              <li class="skills-item">
+                <h4 class="h4 skills-group">Infrastructure and monitoring</h4>
+                <ul class="tag-list">
+                  <li>Terraform</li>
+                  <li>AWS</li>
+                  <li>Linux</li>
+                  <li>Bash</li>
+                  <li>Python</li>
+                  <li>Prometheus</li>
+                  <li>Grafana</li>
+                </ul>
+                <p class="skills-note">The Terraform code for AWS covers VPC, EKS, RDS, IAM, S3 and Secrets Manager. It is tested, but not applied yet.</p>
+              </li>
+              <li class="skills-item">
+                <h4 class="h4 skills-group">Mobile</h4>
+                <ul class="tag-list">
+                  <li>Flutter</li>
+                  <li>Dart</li>
+                  <li>Firebase</li>
+                  <li>GetX</li>
+                  <li>BLoC</li>
+                </ul>
+              </li>
+              <li class="skills-item">
+                <h4 class="h4 skills-group">Backend and web</h4>
+                <ul class="tag-list">
+                  <li>Node.js</li>
+                  <li>Express</li>
+                  <li>Django</li>
+                  <li>PostgreSQL</li>
+                  <li>MongoDB</li>
+                  <li>WebSocket</li>
+                  <li>React</li>
+                  <li>JavaScript</li>
+                  <li>TypeScript</li>
+                </ul>
               </li>
             </ul>
           </section>
@@ -783,25 +891,25 @@
 
           <section class="projects">
             <ul class="filter-list">
-              <li class="filter-item" style="display: none">
+              <li class="filter-item">
                 <button class="active" data-filter-btn>All</button>
               </li>
 
-              <li class="filter-item" style="display: none">
-                <button data-filter-btn>Web design</button>
+              <li class="filter-item">
+                <button data-filter-btn>DevOps</button>
               </li>
 
               <li class="filter-item">
                 <button data-filter-btn>Applications</button>
               </li>
 
-              <li class="filter-item" style="display: none">
-                <button data-filter-btn>Web development</button>
+              <li class="filter-item">
+                <button data-filter-btn>Backend</button>
               </li>
             </ul>
 
             <div class="filter-select-box">
-              <button class="filter-select" data-select style="display: none">
+              <button class="filter-select" data-select>
                 <div class="select-value" data-selecct-value>
                   Select category
                 </div>
@@ -817,7 +925,7 @@
                 </li>
 
                 <li class="select-item">
-                  <button data-select-item>Web design</button>
+                  <button data-select-item>DevOps</button>
                 </li>
 
                 <li class="select-item">
@@ -825,12 +933,115 @@
                 </li>
 
                 <li class="select-item">
-                  <button data-select-item>Web development</button>
+                  <button data-select-item>Backend</button>
                 </li>
               </ul>
             </div>
 
             <ul class="project-list">
+              <li
+                class="project-item active"
+                data-filter-item
+                data-category="devops"
+              >
+                <a
+                  href="https://github.com/iabhinavrajput/hisaab-bolo/blob/main/docs/ci-pipeline.md"
+                >
+                  <figure class="project-img">
+                    <div class="project-item-icon-box">
+                      <ion-icon name="eye-outline"></ion-icon>
+                    </div>
+
+                    <img
+                      src="./assets/images/project-pipeline.svg"
+                      alt="Steps of a pipeline joined by a line, the last one ticked"
+                      width="600"
+                      height="450"
+                      loading="lazy"
+                    />
+                  </figure>
+
+                  <h3 class="project-title">Secure CI/CD pipeline</h3>
+
+                  <p class="project-category">DevOps</p>
+
+                  <p class="project-text">
+                    Tests, SonarQube and Trivy on every pull request. A critical
+                    vulnerability that has a fix blocks the merge. Images for
+                    Intel and ARM are signed with Cosign and carry an SBOM.
+                  </p>
+                </a>
+              </li>
+
+              <li
+                class="project-item active"
+                data-filter-item
+                data-category="devops"
+              >
+                <a
+                  href="https://github.com/iabhinavrajput/hisaab-bolo-platform"
+                >
+                  <figure class="project-img">
+                    <div class="project-item-icon-box">
+                      <ion-icon name="eye-outline"></ion-icon>
+                    </div>
+
+                    <img
+                      src="./assets/images/project-gitops.svg"
+                      alt="A Git branch feeding three environments"
+                      width="600"
+                      height="450"
+                      loading="lazy"
+                    />
+                  </figure>
+
+                  <h3 class="project-title">GitOps platform on Kubernetes</h3>
+
+                  <p class="project-category">DevOps</p>
+
+                  <p class="project-text">
+                    Helm and Argo CD run dev, staging and production from Git. A
+                    broken version is taken back in 21 s. It runs on a local
+                    cluster; Terraform for AWS is written and tested, not
+                    applied yet.
+                  </p>
+                </a>
+              </li>
+
+              <li
+                class="project-item active"
+                data-filter-item
+                data-category="devops"
+              >
+                <a
+                  href="https://github.com/iabhinavrajput/hisaab-bolo-monitoring"
+                >
+                  <figure class="project-img">
+                    <div class="project-item-icon-box">
+                      <ion-icon name="eye-outline"></ion-icon>
+                    </div>
+
+                    <img
+                      src="./assets/images/project-monitoring.svg"
+                      alt="A chart with a line crossing its limit"
+                      width="600"
+                      height="450"
+                      loading="lazy"
+                    />
+                  </figure>
+
+                  <h3 class="project-title">Monitoring and reliability</h3>
+
+                  <p class="project-category">DevOps</p>
+
+                  <p class="project-text">
+                    In progress. Prometheus and Grafana work for every copy of
+                    the app. Slack alerts are being built; logs and practised
+                    failures follow.
+                  </p>
+                </a>
+              </li>
+
               <!-- <li class="project-item  active" data-filter-item data-category="web development">
               <a href="#">
 
@@ -1060,6 +1271,71 @@
 
               </a>
             </li> -->
+              <li
+                class="project-item active"
+                data-filter-item
+                data-category="backend"
+              >
+                <a
+                  href="https://github.com/iabhinavrajput/hisaab-bolo"
+                >
+                  <figure class="project-img">
+                    <div class="project-item-icon-box">
+                      <ion-icon name="eye-outline"></ion-icon>
+                    </div>
+
+                    <img
+                      src="./assets/images/project-wages.svg"
+                      alt="A microphone next to a list of entries"
+                      width="600"
+                      height="450"
+                      loading="lazy"
+                    />
+                  </figure>
+
+                  <h3 class="project-title">Voice-first wage register</h3>
+
+                  <p class="project-category">Backend and web</p>
+
+                  <p class="project-text">
+                    The app behind the DevOps projects. Node.js, Express,
+                    PostgreSQL and React.
+                  </p>
+                </a>
+              </li>
+
+              <li
+                class="project-item active"
+                data-filter-item
+                data-category="backend"
+              >
+                <a
+                  href="https://github.com/iabhinavrajput/websocket-chatapp-server"
+                >
+                  <figure class="project-img">
+                    <div class="project-item-icon-box">
+                      <ion-icon name="eye-outline"></ion-icon>
+                    </div>
+
+                    <img
+                      src="./assets/images/project-chat.svg"
+                      alt="Two speech bubbles"
+                      width="600"
+                      height="450"
+                      loading="lazy"
+                    />
+                  </figure>
+
+                  <h3 class="project-title">Realtime chat</h3>
+
+                  <p class="project-category">Backend and Flutter</p>
+
+                  <p class="project-text">
+                    A WebSocket server and a Flutter app.
+                  </p>
+                </a>
+              </li>
+
             </ul>
           </section>
         </article>

@@ -841,6 +841,49 @@ main {
 
 .skills-item:not(:last-child) { margin-bottom: 15px; }
 
+.skills-groups { cursor: auto; }
+
+.skills-groups .skills-item:not(:last-child) { margin-bottom: 25px; }
+
+.skills-group { margin-bottom: 10px; }
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag-list li {
+  background: var(--onyx);
+  color: var(--light-gray);
+  font-size: var(--fs-7);
+  font-weight: var(--fw-300);
+  padding: 4px 12px;
+  border-radius: 8px;
+}
+
+.skills-note,
+.results-note {
+  color: var(--light-gray-70);
+  font-size: var(--fs-6);
+  font-weight: var(--fw-300);
+  line-height: 1.6;
+}
+
+.skills-note { margin-top: 10px; }
+
+.results-note { margin-bottom: 20px; }
+
+.result-value {
+  display: block;
+  color: var(--orange-yellow-crayola);
+  font-size: var(--fs-1);
+  font-weight: var(--fw-600);
+  line-height: 1.2;
+  text-align: center;
+  min-width: 70px;
+}
+
 .skill .title-wrapper {
   display: flex;
   align-items: center;
@@ -1024,6 +1067,14 @@ main {
   color: var(--light-gray-70);
   font-size: var(--fs-6);
   font-weight: var(--fw-300);
+}
+
+.project-text {
+  color: var(--light-gray);
+  font-size: var(--fs-6);
+  font-weight: var(--fw-300);
+  line-height: 1.6;
+  margin: 8px 10px 0;
 }
 
 
