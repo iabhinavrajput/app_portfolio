@@ -12,7 +12,17 @@
     <link rel="canonical" href="https://abhinavrajput.netlify.app/" />
     <link rel="icon" href="./assets/images/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./assets/images/apple-touch-icon.png" />
+    <link rel="preload" href="./assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="./assets/css/style.css" />
+    <script>
+      // Before the first paint, so that the page never flashes in the other theme.
+      document.documentElement.classList.add("js");
+      try {
+        const theme = localStorage.getItem("theme");
+        if (theme) document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+    <script src="./assets/js/site.js" defer></script>
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://abhinavrajput.netlify.app/" />
@@ -21,10 +31,7 @@
       property="og:description"
       content="CI/CD pipelines, Kubernetes platforms and infrastructure as code. Also Flutter apps and backends."
     />
-    <meta
-      property="og:image"
-      content="https://abhinavrajput.netlify.app/assets/images/social.png"
-    />
+    <meta property="og:image" content="https://abhinavrajput.netlify.app/assets/images/social.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Abhinav Rajput. DevOps, Flutter and backend." />
@@ -32,210 +39,365 @@
   </head>
 
   <body>
-    <main>
-      <header>
-        <h1>Abhinav Rajput</h1>
-        <p class="quiet">DevOps, Flutter and backend</p>
-      </header>
+    <svg class="symbols" aria-hidden="true"><symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></g></symbol><symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></g></symbol><symbol id="i-back" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></g></symbol><symbol id="i-play" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l10-6.5z"/></g></symbol><symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1"/></g></symbol><symbol id="i-moon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></g></symbol><symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></g></symbol><symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></g></symbol><symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M16.8 7.2h.01"/></g></symbol><symbol id="i-linkedin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M8 10.5V16M8 7.8v.01M12 16v-5.5M12 13c0-3.3 4.5-3.3 4.5 0v3"/></g></symbol><symbol id="i-box" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></g></symbol><symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.5 9 5-9 5-9-5z"/><path d="m3.5 13 8.5 4.7 8.5-4.7"/></g></symbol><symbol id="i-seal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9.5" r="6"/><path d="m9.5 9.5 1.9 1.9 3.3-3.6M8.5 14.5 7 21l5-2.5 5 2.5-1.5-6.5"/></g></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.5a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 10.5a4 4 0 0 1-.5 8z"/></g></symbol><symbol id="i-swap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h15M15.5 5 19 8.5 15.5 12M20 15.5H5M8.5 12 5 15.5 8.5 19"/></g></symbol><symbol id="i-blocks" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><path d="M16.5 4v7M13 7.5h7"/></g></symbol><symbol id="i-bell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 21h4"/></g></symbol><symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol></svg>
+    <a class="skip" href="#main">Skip to the content</a>
 
-      <div class="intro">
-        <p>
-          I build the path from a commit to a running app: tested, scanned and
-          signed images, Kubernetes, GitOps and infrastructure as code.
-        </p>
-        <p>
-          I also build the apps themselves in Flutter, Node.js and Django, so I
-          know both sides of a release. Based in New Delhi.
-        </p>
-        <ul class="links">
-          <li><a href="https://github.com/iabhinavrajput">GitHub</a></li>
-          <li>
-            <a href="https://www.linkedin.com/in/iabhinavrajput/">LinkedIn</a>
-          </li>
+    <div class="bar">
+      <nav class="wrap" aria-label="Sections">
+        <a class="home" href="#top">Abhinav Rajput</a>
+        <ul>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#tools">Tools</a></li>
+          <li class="wide"><a href="#apps">Apps</a></li>
+          <li class="wide"><a href="#experience">Experience</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
-      </div>
+        <button class="theme" type="button" aria-label="Switch between light and dark">
+          <svg class="icon" aria-hidden="true"><use href="#i-sun" /></svg><svg class="icon" aria-hidden="true"><use href="#i-moon" /></svg>
+        </button>
+      </nav>
+    </div>
 
-      <section aria-labelledby="devops">
-        <h2 id="devops">DevOps projects</h2>
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="name">
+        <div class="wrap">
+          <div class="intro">
+            <h1 id="name">Abhinav Rajput</h1>
+            <p class="role">DevOps, Flutter and backend</p>
+            <p class="lead">
+              I build the path from a commit to a running app: tested, scanned
+              and signed images, Kubernetes, GitOps and infrastructure as code.
+              I also build the apps themselves, so I know both sides of a
+              release.
+            </p>
+            <p class="actions">
+              <a class="button main" href="#projects">See the projects</a>
+              <a class="button" href="https://github.com/iabhinavrajput"><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>GitHub</a>
+              <a class="button" href="https://www.linkedin.com/in/iabhinavrajput/"><svg class="icon" aria-hidden="true"><use href="#i-linkedin" /></svg>LinkedIn</a>
+            </p>
+          </div>
 
-        <article>
-          <h3>
-            <a
-              href="https://github.com/iabhinavrajput/hisaab-bolo/blob/main/docs/ci-pipeline.md"
-              >Secure CI/CD pipeline</a
-            >
-          </h3>
-          <p>
-            Tests and scans every pull request, blocks critical vulnerabilities
-            that have a fix, and signs each image it releases.
-          </p>
-          <dl class="results">
-            <div>
-              <dt>39 to 3</dt>
-              <dd>high-severity vulnerabilities in the image</dd>
+          <div class="release" data-release>
+            <h2>How a release travels</h2>
+            <ol>
+              <li data-state="done">
+                <span class="mark"><svg class="icon ok" aria-hidden="true"><use href="#i-check" /></svg><svg class="icon undo" aria-hidden="true"><use href="#i-back" /></svg></span>
+                <span class="step"><b>Commit</b> <span>one change in Git</span></span>
+                <span class="by"><img src="./assets/logos/git.svg" alt="" width="24" height="24" /></span>
+              </li>
+              <li data-state="done">
+                <span class="mark"><svg class="icon ok" aria-hidden="true"><use href="#i-check" /></svg><svg class="icon undo" aria-hidden="true"><use href="#i-back" /></svg></span>
+                <span class="step"><b>Test</b> <span>86 tests, on every pull request</span></span>
+                <span class="by"><img src="./assets/logos/githubactions.svg" alt="" width="24" height="24" /></span>
+              </li>
+              <li data-state="done">
+                <span class="mark"><svg class="icon ok" aria-hidden="true"><use href="#i-check" /></svg><svg class="icon undo" aria-hidden="true"><use href="#i-back" /></svg></span>
+                <span class="step"><b>Scan</b> <span>code and image</span></span>
+                <span class="by"><img src="./assets/logos/sonarqube.svg" alt="" width="24" height="24" /><img class="lift" src="./assets/logos/trivy.svg" alt="" width="24" height="24" /></span>
+              </li>
+              <li data-state="done">
+                <span class="mark"><svg class="icon ok" aria-hidden="true"><use href="#i-check" /></svg><svg class="icon undo" aria-hidden="true"><use href="#i-back" /></svg></span>
+                <span class="step"><b>Sign</b> <span>with a list of its contents</span></span>
+                <span class="by"><span class="neutral"><svg class="icon" aria-hidden="true"><use href="#i-seal" /></svg></span></span>
+              </li>
+              <li data-state="done">
+                <span class="mark"><svg class="icon ok" aria-hidden="true"><use href="#i-check" /></svg><svg class="icon undo" aria-hidden="true"><use href="#i-back" /></svg></span>
+                <span class="step"><b>Canary</b> <span>a share of the traffic first</span></span>
+                <span class="by"><img src="./assets/logos/argo.svg" alt="" width="24" height="24" /></span>
+              </li>
+              <li data-state="done">
+                <span class="mark"><svg class="icon ok" aria-hidden="true"><use href="#i-check" /></svg><svg class="icon undo" aria-hidden="true"><use href="#i-back" /></svg></span>
+                <span class="step"><b>Live</b> <span>on Kubernetes</span></span>
+                <span class="by"><img src="./assets/logos/kubernetes.svg" alt="" width="24" height="24" /></span>
+              </li>
+            </ol>
+            <div class="try">
+              <button type="button" data-run="good"><svg class="icon" aria-hidden="true"><use href="#i-play" /></svg>Good release</button>
+              <button type="button" data-run="broken"><svg class="icon" aria-hidden="true"><use href="#i-back" /></svg>Broken release</button>
             </div>
-            <div>
-              <dt>3 min</dt>
-              <dd>to check a pull request</dd>
-            </div>
+            <p class="outcome" role="status">A broken release is taken back by itself, in 21 seconds.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="numbers" aria-label="Measured results">
+        <div class="wrap">
+          <dl>
+            <div><dt>to roll back a broken release, by itself</dt><dd>21 s</dd></div>
+            <div><dt>requests failed during a good release</dt><dd>0 <small>of 1,876</small></dd></div>
+            <div><dt>requests failed while a machine was drained</dt><dd>0 <small>of 792</small></dd></div>
+            <div><dt>automatic tests on every pull request</dt><dd>86</dd></div>
           </dl>
-        </article>
+          <p>The first three were measured on a local three-node Kubernetes cluster under live traffic.</p>
+        </div>
+      </section>
 
-        <article>
-          <h3>
-            <a href="https://github.com/iabhinavrajput/hisaab-bolo-platform"
-              >GitOps platform on Kubernetes</a
-            >
-          </h3>
-          <p>
-            Runs dev, staging and production from Git with Helm and Argo CD, on
-            a local cluster. The Terraform code for AWS is tested, but not
-            applied yet.
-          </p>
-          <dl class="results">
+      <section id="projects" aria-labelledby="h-projects">
+        <div class="wrap">
+          <header class="head reveal">
+            <h2 id="h-projects">DevOps projects</h2>
+            <p>One real app, taken from a pull request to a watched, running system.</p>
+          </header>
+
+          <div class="projects">
+            <article class="card big reveal">
+              <div class="text">
+                <h3>GitOps platform on Kubernetes</h3>
+                <p>
+                  Git decides what runs in dev, staging and production. A new
+                  version first gets a share of the traffic. If its tests
+                  fail, the old version stays.
+                </p>
+                <p class="result"><b>21 s</b> to take back a broken release, while 98% of requests still worked</p>
+                <ul class="uses" aria-label="Built with"><li title="Kubernetes"><img src="./assets/logos/kubernetes.svg" alt="Kubernetes" width="26" height="26" /></li><li title="Helm"><img class="lift" src="./assets/logos/helm.svg" alt="Helm" width="26" height="26" /></li><li title="Argo CD"><img src="./assets/logos/argocd.svg" alt="Argo CD" width="26" height="26" /></li><li title="Argo Rollouts"><img src="./assets/logos/argo.svg" alt="Argo Rollouts" width="26" height="26" /></li><li title="Terraform"><img src="./assets/logos/terraform.svg" alt="Terraform" width="26" height="26" /></li></ul>
+                <p class="status">
+                  Runs on a local cluster. The Terraform code for AWS is tested,
+                  but not applied yet.
+                </p>
+                <p class="links"><a class="out" href="https://github.com/iabhinavrajput/hisaab-bolo-platform">Code<span class="sr"> of the GitOps platform</span><svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a></p>
+              </div>
+              <div class="picture">
+              <svg class="drawing" viewBox="0 0 490 300" role="img" aria-label="Git leads to Argo CD, which keeps dev, staging and production in step. In production one new copy gets traffic before the others.">
+                <path class="wire" d="M100 150h62M226 150h40M266 150V54q0-8 8-8h26M266 150h34M266 150v96q0 8 8 8h26"/>
+                <path class="flow" d="M100 150h62M226 150h40M266 150V54q0-8 8-8h26M266 150h34M266 150v96q0 8 8 8h26"/>
+                <rect class="node" x="14" y="107" width="86" height="86" rx="12"/><image href="./assets/logos/git.svg" x="38" y="118" width="38" height="38"/><text x="57" y="179" text-anchor="middle">Git</text>
+                <rect class="node" x="156" y="107" width="86" height="86" rx="12"/><image href="./assets/logos/argocd.svg" x="177" y="115" width="44" height="44"/><text x="199" y="179" text-anchor="middle">Argo CD</text>
+                <rect class="node" x="300" y="8" width="176" height="76" rx="10"/><text x="314" y="35">dev</text><rect class="pod on" x="314" y="48" width="22" height="22" rx="5"/><rect class="pod on" x="344" y="48" width="22" height="22" rx="5"/>
+                <rect class="node" x="300" y="112" width="176" height="76" rx="10"/><text x="314" y="139">staging</text><rect class="pod on" x="314" y="152" width="22" height="22" rx="5"/><rect class="pod on" x="344" y="152" width="22" height="22" rx="5"/>
+                <rect class="node" x="300" y="216" width="176" height="76" rx="10"/><text x="314" y="243">production</text><text class="note" x="463" y="243" text-anchor="end">canary</text><rect class="pod on" x="314" y="256" width="22" height="22" rx="5"/><rect class="pod on" x="344" y="256" width="22" height="22" rx="5"/><rect class="pod new" x="374" y="256" width="22" height="22" rx="5"/>
+              </svg>
+              </div>
+            </article>
+
+            <article class="card reveal">
+              <div class="picture">
+              <svg class="drawing" viewBox="0 0 412 140" role="img" aria-label="39 high-severity vulnerabilities before, 3 after"><circle class="gone" cx="26" cy="36" r="9"/><circle class="gone" cx="56" cy="36" r="9"/><circle class="gone" cx="86" cy="36" r="9"/><circle class="gone" cx="116" cy="36" r="9"/><circle class="gone" cx="146" cy="36" r="9"/><circle class="gone" cx="176" cy="36" r="9"/><circle class="gone" cx="206" cy="36" r="9"/><circle class="gone" cx="236" cy="36" r="9"/><circle class="gone" cx="266" cy="36" r="9"/><circle class="gone" cx="296" cy="36" r="9"/><circle class="gone" cx="326" cy="36" r="9"/><circle class="gone" cx="356" cy="36" r="9"/><circle class="gone" cx="386" cy="36" r="9"/><circle class="gone" cx="26" cy="70" r="9"/><circle class="gone" cx="56" cy="70" r="9"/><circle class="gone" cx="86" cy="70" r="9"/><circle class="gone" cx="116" cy="70" r="9"/><circle class="left" cx="146" cy="70" r="9"/><circle class="left" cx="176" cy="70" r="9"/><circle class="left" cx="206" cy="70" r="9"/><circle class="gone" cx="236" cy="70" r="9"/><circle class="gone" cx="266" cy="70" r="9"/><circle class="gone" cx="296" cy="70" r="9"/><circle class="gone" cx="326" cy="70" r="9"/><circle class="gone" cx="356" cy="70" r="9"/><circle class="gone" cx="386" cy="70" r="9"/><circle class="gone" cx="26" cy="104" r="9"/><circle class="gone" cx="56" cy="104" r="9"/><circle class="gone" cx="86" cy="104" r="9"/><circle class="gone" cx="116" cy="104" r="9"/><circle class="gone" cx="146" cy="104" r="9"/><circle class="gone" cx="176" cy="104" r="9"/><circle class="gone" cx="206" cy="104" r="9"/><circle class="gone" cx="236" cy="104" r="9"/><circle class="gone" cx="266" cy="104" r="9"/><circle class="gone" cx="296" cy="104" r="9"/><circle class="gone" cx="326" cy="104" r="9"/><circle class="gone" cx="356" cy="104" r="9"/><circle class="gone" cx="386" cy="104" r="9"/></svg>
+              </div>
+              <div class="text">
+                <h3>Secure CI/CD pipeline</h3>
+                <p>
+                  Tests and scans every pull request. A critical vulnerability
+                  that has a fix blocks the merge, and every released image is
+                  signed.
+                </p>
+                <p class="result"><b>39 to 3</b> high-severity vulnerabilities in the image</p>
+                <ul class="uses" aria-label="Built with"><li title="GitHub Actions"><img src="./assets/logos/githubactions.svg" alt="GitHub Actions" width="26" height="26" /></li><li title="Docker"><img src="./assets/logos/docker.svg" alt="Docker" width="26" height="26" /></li><li title="SonarQube"><img src="./assets/logos/sonarqube.svg" alt="SonarQube" width="26" height="26" /></li><li title="Trivy"><img class="lift" src="./assets/logos/trivy.svg" alt="Trivy" width="26" height="26" /></li><li title="Cosign"><span class="neutral" role="img" aria-label="Cosign"><svg class="icon" aria-hidden="true"><use href="#i-seal" /></svg></span></li></ul>
+                <p class="links"><a class="out" href="https://github.com/iabhinavrajput/hisaab-bolo/blob/main/docs/ci-pipeline.md">How it works<span class="sr"> : secure CI/CD pipeline</span><svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a></p>
+              </div>
+            </article>
+
+            <article class="card reveal">
+              <div class="picture">
+              <svg class="drawing" viewBox="0 0 412 140" aria-hidden="true">
+                <path class="grid" d="M20 30h372M20 70h372M20 110h372"/><path class="limit" d="M20 50h372"/>
+                <path class="area" d="M20 104 60 96l40 6 40-14 40 8 40-18 40 6 40-34 32-8 40 34 20 3V126H20z"/>
+                <path class="line" d="M20 104 60 96l40 6 40-14 40 8 40-18 40 6 40-34 32-8 40 34 20 3"/>
+                <circle class="peak" cx="332" cy="42" r="7"/>
+              </svg>
+              </div>
+              <div class="text">
+                <h3>Monitoring</h3>
+                <p>Prometheus and Grafana watch every copy of the app.</p>
+                <p class="result"><b>About 600 MB</b> of memory for the whole setup</p>
+                <ul class="uses" aria-label="Built with"><li title="Prometheus"><img src="./assets/logos/prometheus.svg" alt="Prometheus" width="26" height="26" /></li><li title="Grafana"><img src="./assets/logos/grafana.svg" alt="Grafana" width="26" height="26" /></li><li title="Python"><img src="./assets/logos/python.svg" alt="Python" width="26" height="26" /></li></ul>
+                <p class="status work">In progress: Slack alerts are being added.</p>
+                <p class="links"><a class="out" href="https://github.com/iabhinavrajput/hisaab-bolo-monitoring">Code<span class="sr"> of the monitoring</span><svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a></p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="tools" class="tinted" aria-labelledby="h-tools">
+        <div class="wrap">
+          <header class="head reveal">
+            <h2 id="h-tools">Tools</h2>
+            <p>What I use in the projects on this page and on GitHub.</p>
+          </header>
+          <div class="group reveal">
             <div>
-              <dt>21 s</dt>
-              <dd>to roll back a broken release by itself</dd>
+              <h3>Containers and Kubernetes</h3>
             </div>
+            <ul class="tiles">
+              <li><img src="./assets/logos/docker.svg" alt="" width="36" height="36" /><span>Docker</span></li>
+              <li><img src="./assets/logos/docker.svg" alt="" width="36" height="36" /><span>Docker Compose</span></li>
+              <li><img src="./assets/logos/kubernetes.svg" alt="" width="36" height="36" /><span>Kubernetes</span></li>
+              <li><img class="lift" src="./assets/logos/helm.svg" alt="" width="36" height="36" /><span>Helm</span></li>
+              <li><span class="neutral"><svg class="icon" aria-hidden="true"><use href="#i-layers" /></svg></span><span>Kustomize</span></li>
+              <li><img src="./assets/logos/argocd.svg" alt="" width="36" height="36" /><span>Argo CD</span></li>
+              <li><img src="./assets/logos/argo.svg" alt="" width="36" height="36" /><span>Argo Rollouts</span></li>
+              <li><span class="neutral"><svg class="icon" aria-hidden="true"><use href="#i-box" /></svg></span><span>kind</span></li>
+            </ul>
+          </div>
+          <div class="group reveal">
             <div>
-              <dt>0 of 1,876</dt>
-              <dd>requests failed during a good release</dd>
+              <h3>CI/CD and security</h3>
             </div>
-          </dl>
-        </article>
-
-        <article>
-          <h3>
-            <a href="https://github.com/iabhinavrajput/hisaab-bolo-monitoring"
-              >Monitoring</a
-            >
-          </h3>
-          <p>
-            Prometheus and Grafana watch every copy of the app. Still in
-            progress: Slack alerts are being added now.
-          </p>
-        </article>
+            <ul class="tiles">
+              <li><img src="./assets/logos/git.svg" alt="" width="36" height="36" /><span>Git</span></li>
+              <li><img src="./assets/logos/githubactions.svg" alt="" width="36" height="36" /><span>GitHub Actions</span></li>
+              <li><img src="./assets/logos/sonarqube.svg" alt="" width="36" height="36" /><span>SonarQube</span></li>
+              <li><img class="lift" src="./assets/logos/trivy.svg" alt="" width="36" height="36" /><span>Trivy</span></li>
+              <li><span class="neutral"><svg class="icon" aria-hidden="true"><use href="#i-seal" /></svg></span><span>Cosign</span></li>
+            </ul>
+          </div>
+          <div class="group reveal">
+            <div>
+              <h3>Infrastructure and monitoring</h3>
+              <p>The Terraform code for AWS is tested, but not applied yet.</p>
+            </div>
+            <ul class="tiles">
+              <li><img src="./assets/logos/terraform.svg" alt="" width="36" height="36" /><span>Terraform</span></li>
+              <li><span class="neutral"><svg class="icon" aria-hidden="true"><use href="#i-cloud" /></svg></span><span>AWS</span></li>
+              <li><img src="./assets/logos/linux.svg" alt="" width="36" height="36" /><span>Linux</span></li>
+              <li><img class="lift" src="./assets/logos/bash.svg" alt="" width="36" height="36" /><span>Bash</span></li>
+              <li><img src="./assets/logos/python.svg" alt="" width="36" height="36" /><span>Python</span></li>
+              <li><img src="./assets/logos/prometheus.svg" alt="" width="36" height="36" /><span>Prometheus</span></li>
+              <li><img src="./assets/logos/grafana.svg" alt="" width="36" height="36" /><span>Grafana</span></li>
+            </ul>
+          </div>
+          <div class="group reveal">
+            <div>
+              <h3>Mobile</h3>
+            </div>
+            <ul class="tiles">
+              <li><img src="./assets/logos/flutter.svg" alt="" width="36" height="36" /><span>Flutter</span></li>
+              <li><img src="./assets/logos/dart.svg" alt="" width="36" height="36" /><span>Dart</span></li>
+              <li><img src="./assets/logos/firebase.svg" alt="" width="36" height="36" /><span>Firebase</span></li>
+              <li><span class="neutral"><svg class="icon" aria-hidden="true"><use href="#i-blocks" /></svg></span><span>GetX</span></li>
+              <li><span class="neutral"><svg class="icon" aria-hidden="true"><use href="#i-blocks" /></svg></span><span>BLoC</span></li>
+            </ul>
+          </div>
+          <div class="group reveal">
+            <div>
+              <h3>Backend and web</h3>
+            </div>
+            <ul class="tiles">
+              <li><img src="./assets/logos/nodejs.svg" alt="" width="36" height="36" /><span>Node.js</span></li>
+              <li><img class="lift" src="./assets/logos/express.svg" alt="" width="36" height="36" /><span>Express</span></li>
+              <li><img class="lift" src="./assets/logos/django.svg" alt="" width="36" height="36" /><span>Django</span></li>
+              <li><img src="./assets/logos/postgresql.svg" alt="" width="36" height="36" /><span>PostgreSQL</span></li>
+              <li><img src="./assets/logos/mongodb.svg" alt="" width="36" height="36" /><span>MongoDB</span></li>
+              <li><span class="neutral"><svg class="icon" aria-hidden="true"><use href="#i-swap" /></svg></span><span>WebSocket</span></li>
+              <li><img src="./assets/logos/react.svg" alt="" width="36" height="36" /><span>React</span></li>
+              <li><img src="./assets/logos/javascript.svg" alt="" width="36" height="36" /><span>JavaScript</span></li>
+              <li><img src="./assets/logos/typescript.svg" alt="" width="36" height="36" /><span>TypeScript</span></li>
+            </ul>
+          </div>
+        </div>
       </section>
 
-      <section aria-labelledby="apps">
-        <h2 id="apps">Apps and backends</h2>
-
-        <dl class="rows names">
-          <div>
-            <dt><a href="https://github.com/iabhinavrajput/hisaab-bolo">Wage register</a></dt>
-            <dd>Voice-first, and the app that the projects above release. Node.js, PostgreSQL and React.</dd>
-          </div>
-          <div>
-            <dt><a href="https://play.google.com/store/apps/details?id=com.futurefinacademy">FXCareers</a></dt>
-            <dd>Trading courses, on Google Play. Flutter and Firebase.</dd>
-          </div>
-          <div>
-            <dt><a href="https://play.google.com/store/apps/details?id=com.yamarkets.academy">YaMarkets Academy</a></dt>
-            <dd>Trading lessons, on Google Play. Flutter and Firebase.</dd>
-          </div>
-          <div>
-            <dt><a href="https://github.com/iabhinavrajput/websocket-chatapp-server">Realtime chat</a></dt>
-            <dd>A WebSocket server with a <a href="https://github.com/iabhinavrajput/chatapp-flutter-websocket">Flutter app</a>.</dd>
-          </div>
-          <div>
-            <dt><a href="https://github.com/iabhinavrajput/todo_django">Todo API</a></dt>
-            <dd>Django REST Framework.</dd>
-          </div>
-        </dl>
+      <section id="apps" aria-labelledby="h-apps">
+        <div class="wrap">
+          <header class="head reveal">
+            <h2 id="h-apps">Apps and backends</h2>
+            <p>The other side of a release.</p>
+          </header>
+          <ul class="apps">
+          <li class="card app reveal">
+            <ul class="uses" aria-label="Built with"><li title="Node.js"><img src="./assets/logos/nodejs.svg" alt="Node.js" width="26" height="26" /></li><li title="Express"><img class="lift" src="./assets/logos/express.svg" alt="Express" width="26" height="26" /></li><li title="PostgreSQL"><img src="./assets/logos/postgresql.svg" alt="PostgreSQL" width="26" height="26" /></li><li title="React"><img src="./assets/logos/react.svg" alt="React" width="26" height="26" /></li></ul>
+            <h3>Wage register</h3>
+            <p>Voice-first record of workers’ days and pay. The app that the projects above release.</p>
+            <p class="links"><a class="out" href="https://github.com/iabhinavrajput/hisaab-bolo">Code<span class="sr"> of Wage register</span><svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a></p>
+          </li>
+          <li class="card app reveal">
+            <ul class="uses" aria-label="Built with"><li title="Flutter"><img src="./assets/logos/flutter.svg" alt="Flutter" width="26" height="26" /></li><li title="Firebase"><img src="./assets/logos/firebase.svg" alt="Firebase" width="26" height="26" /></li></ul>
+            <h3>FXCareers</h3>
+            <p>Trading courses for a financial market institute.</p>
+            <p class="links"><a class="out" href="https://play.google.com/store/apps/details?id=com.futurefinacademy">Google Play<span class="sr"> page of FXCareers</span><svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a></p>
+          </li>
+          <li class="card app reveal">
+            <ul class="uses" aria-label="Built with"><li title="Flutter"><img src="./assets/logos/flutter.svg" alt="Flutter" width="26" height="26" /></li><li title="Firebase"><img src="./assets/logos/firebase.svg" alt="Firebase" width="26" height="26" /></li></ul>
+            <h3>YaMarkets Academy</h3>
+            <p>Trading lessons, videos and market insights.</p>
+            <p class="links"><a class="out" href="https://play.google.com/store/apps/details?id=com.yamarkets.academy">Google Play<span class="sr"> page of YaMarkets Academy</span><svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a></p>
+          </li>
+          <li class="card app reveal">
+            <ul class="uses" aria-label="Built with"><li title="Flutter"><img src="./assets/logos/flutter.svg" alt="Flutter" width="26" height="26" /></li><li title="WebSocket"><span class="neutral" role="img" aria-label="WebSocket"><svg class="icon" aria-hidden="true"><use href="#i-swap" /></svg></span></li></ul>
+            <h3>Realtime chat</h3>
+            <p>A WebSocket server and the Flutter app that talks to it.</p>
+            <p class="links"><a class="out" href="https://github.com/iabhinavrajput/websocket-chatapp-server">Server<span class="sr"> of Realtime chat</span><svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a><a class="out" href="https://github.com/iabhinavrajput/chatapp-flutter-websocket">App<span class="sr"> of Realtime chat</span><svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a></p>
+          </li>
+          <li class="card app reveal">
+            <ul class="uses" aria-label="Built with"><li title="Flutter"><img src="./assets/logos/flutter.svg" alt="Flutter" width="26" height="26" /></li><li title="GetX"><span class="neutral" role="img" aria-label="GetX"><svg class="icon" aria-hidden="true"><use href="#i-blocks" /></svg></span></li><li title="Firebase"><img src="./assets/logos/firebase.svg" alt="Firebase" width="26" height="26" /></li></ul>
+            <h3>Todo app</h3>
+            <p>Tasks that stay in step on every device, with sign-in.</p>
+            <p class="links"><a class="out" href="https://github.com/iabhinavrajput/todo_firebase">Code<span class="sr"> of Todo app</span><svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a></p>
+          </li>
+          <li class="card app reveal">
+            <ul class="uses" aria-label="Built with"><li title="Python"><img src="./assets/logos/python.svg" alt="Python" width="26" height="26" /></li><li title="Django"><img class="lift" src="./assets/logos/django.svg" alt="Django" width="26" height="26" /></li></ul>
+            <h3>Todo API</h3>
+            <p>A small REST API with Django REST Framework.</p>
+            <p class="links"><a class="out" href="https://github.com/iabhinavrajput/todo_django">Code<span class="sr"> of Todo API</span><svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a></p>
+          </li>
+          </ul>
+        </div>
       </section>
 
-      <section aria-labelledby="experience">
-        <h2 id="experience">Experience</h2>
-
-        <dl class="rows jobs">
-          <div>
-            <dt>March&nbsp;2024 &ndash; Present</dt>
-            <dd>
-              App Developer, YAM Online Solution Pvt. Ltd
-              <p>
-                Led the development of the company&rsquo;s flagship mobile app in
-                Flutter.
-              </p>
-            </dd>
-          </div>
-          <div>
-            <dt>Nov&nbsp;2022 &ndash; May&nbsp;2023</dt>
-            <dd>
-              App Developer (Internship), Savin Innovation Labs Pvt. Ltd
-              <p>Developed Daily Layers, a news app in Flutter.</p>
-            </dd>
-          </div>
-        </dl>
+      <section id="experience" aria-labelledby="h-experience">
+        <div class="wrap">
+          <header class="head reveal">
+            <h2 id="h-experience">Experience</h2>
+          </header>
+          <ol class="timeline">
+            <li class="reveal">
+              <p class="when">March&nbsp;2024 &ndash; Present</p>
+              <div>
+                <h3>App Developer</h3>
+                <p class="where">YAM Online Solution Pvt. Ltd</p>
+                <p>Led the development of the company&rsquo;s flagship mobile app in Flutter.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <p class="when">Nov&nbsp;2022 &ndash; May&nbsp;2023</p>
+              <div>
+                <h3>App Developer (Internship)</h3>
+                <p class="where">Savin Innovation Labs Pvt. Ltd</p>
+                <p>Developed Daily Layers, a news app in Flutter.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
       </section>
 
-      <section aria-labelledby="tools">
-        <h2 id="tools">Tools</h2>
-
-        <dl class="rows">
-          <div>
-            <dt>Kubernetes</dt>
-            <dd>Docker, Kubernetes, Helm, Kustomize, Argo&nbsp;CD, Argo&nbsp;Rollouts</dd>
+      <section id="contact" class="tinted" aria-labelledby="h-contact">
+        <div class="wrap closing">
+          <div class="reveal">
+            <h2 id="h-contact">Let&rsquo;s talk</h2>
+            <p>I am based in New Delhi and open to full&#8209;time and freelance work.</p>
           </div>
-          <div>
-            <dt>Delivery</dt>
-            <dd>Git, GitHub Actions, SonarQube, Trivy, Cosign</dd>
-          </div>
-          <div>
-            <dt>Infrastructure</dt>
-            <dd>Terraform, AWS, Linux, Bash, Python, Prometheus, Grafana</dd>
-          </div>
-          <div>
-            <dt>Apps</dt>
-            <dd>
-              Flutter, Dart, Firebase, Node.js, Express, Django, PostgreSQL,
-              MongoDB, React, TypeScript
-            </dd>
-          </div>
-        </dl>
-      </section>
-
-      <section aria-labelledby="contact">
-        <h2 id="contact">Contact</h2>
-
-        <dl class="rows">
-          <div>
-            <dt>Email</dt>
-            <dd>
-                <a href="mailto:abhinavtechee@gmail.com" class="contact-link"
+          <ul class="contacts reveal">
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>
+              <span>Email</span>
+              <a href="mailto:abhinavtechee@gmail.com" class="contact-link"
                   >abhinavtechee@gmail.com</a
                 >
-            </dd>
-          </div>
-          <div>
-            <dt>Phone</dt>
-            <dd>
-                <a href="tel:+919760421481" class="contact-link"
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg>
+              <span>Phone</span>
+              <a href="tel:+919760421481" class="contact-link"
                   >+91 9760421481</a
                 >
-            </dd>
-          </div>
-          <div>
-            <dt>GitHub</dt>
-            <dd><a href="https://github.com/iabhinavrajput">iabhinavrajput</a></dd>
-          </div>
-          <div>
-            <dt>LinkedIn</dt>
-            <dd>
-              <a href="https://www.linkedin.com/in/iabhinavrajput/"
-                >iabhinavrajput</a
-              >
-            </dd>
-          </div>
-          <div>
-            <dt>Instagram</dt>
-            <dd>
-              <a href="https://www.instagram.com/abhinavrajput15_/"
-                >abhinavrajput15_</a
-              >
-            </dd>
-          </div>
-        </dl>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-linkedin" /></svg>
+              <span>LinkedIn</span>
+              <a href="https://www.linkedin.com/in/iabhinavrajput/">iabhinavrajput</a>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
+              <span>GitHub</span>
+              <a href="https://github.com/iabhinavrajput">iabhinavrajput</a>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-instagram" /></svg>
+              <span>Instagram</span>
+              <a href="https://www.instagram.com/abhinavrajput15_/">abhinavrajput15_</a>
+            </li>
+          </ul>
+        </div>
       </section>
     </main>
   </body>
