@@ -37,8 +37,8 @@ The page also works without JavaScript, on phones, and with reduced motion.
 ## Run it
 
 ```bash
-git clone https://github.com/iabhinavrajput/app_portfolio.git
-cd app_portfolio
+git clone https://github.com/iabhinavrajput/portfolio.git
+cd portfolio
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
