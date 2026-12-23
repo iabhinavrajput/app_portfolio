@@ -2,1373 +2,440 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Abhinav</title>
-
-    <!--
-    - favicon
-  -->
-    <link
-      rel="shortcut icon"
-      href="./assets/images/logo.ico"
-      type="image/x-icon"
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Abhinav, DevOps</title>
+    <meta
+      name="description"
+      content="Abhinav builds CI/CD pipelines, Kubernetes platforms and infrastructure as code, and also Flutter apps and backends."
     />
-
-    <!--
-    - custom css link
-  -->
+    <meta name="color-scheme" content="light dark" />
+    <link rel="canonical" href="https://abhinavrajput.netlify.app/" />
+    <link rel="icon" href="./assets/images/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./assets/images/apple-touch-icon.png" />
+    <link rel="preload" href="./assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="./assets/css/style.css" />
-
-    <!--
-    - google font link
-  -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
-      rel="stylesheet"
-    />
-
-    <!-- netlify js -->
     <script>
-      async function sendEmail(event) {
-        event.preventDefault();
-        var form = document.getElementById("contactForm");
-        var submitButton = document.getElementById("submitButton");
-        var originalButtonText = submitButton.innerHTML;
-        submitButton.innerHTML = "Loading...";
-
-        var formData = new FormData(form);
-        var data = {};
-        formData.forEach((value, key) => (data[key] = value));
-
-        try {
-          let response = await fetch("/.netlify/functions/send_mail", {
-            method: "POST",
-            body: JSON.stringify(data),
-          });
-          let result = await response.text();
-          alert(result);
-          submitButton.innerHTML = originalButtonText;
-          if (result.includes("Message sent successfully!")) {
-            form.reset();
-          }
-        } catch (error) {
-          console.error("Error:", error);
-          submitButton.innerHTML = originalButtonText;
-        }
-      }
+      // Before the first paint, so that the page never flashes in the other theme.
+      document.documentElement.classList.add("js");
+      try {
+        const theme = localStorage.getItem("theme");
+        if (theme) document.documentElement.dataset.theme = theme;
+      } catch {}
     </script>
+    <script src="./assets/js/site.js" defer></script>
 
-    <!-- php -->
-    <!-- <script>
-    function sendEmail(event) {
-      event.preventDefault();
-      var form = document.getElementById('contactForm');
-      var submitButton = document.getElementById('submitButton');
-      var originalButtonText = submitButton.innerHTML;
-      submitButton.innerHTML = 'Loading...';
-
-      var formData = new FormData(form);
-
-      fetch('send_mail.php', {
-        method: 'POST',
-        body: formData
-      })
-      .then(response => response.text())
-      .then(data => {
-        alert(data);
-        submitButton.innerHTML = originalButtonText;
-        if (data.includes("Message sent successfully!")) {
-          form.reset();
-        }
-      })
-      .catch(error => {
-        console.error('Error:', error);
-        submitButton.innerHTML = originalButtonText;
-      });
-    }
-  </script> -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://abhinavrajput.netlify.app/" />
+    <meta property="og:title" content="Abhinav, DevOps" />
+    <meta
+      property="og:description"
+      content="CI/CD pipelines, Kubernetes platforms and infrastructure as code. Also Flutter apps and backends."
+    />
+    <meta property="og:image" content="https://abhinavrajput.netlify.app/assets/images/social.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Abhinav. DevOps, Flutter and backend." />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
 
   <body>
-    <!--
-    - #MAIN
-  -->
+    <svg class="symbols" aria-hidden="true"><symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></g></symbol><symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></g></symbol><symbol id="i-back" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></g></symbol><symbol id="i-play" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l10-6.5z"/></g></symbol><symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1"/></g></symbol><symbol id="i-moon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></g></symbol><symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></g></symbol><symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></g></symbol><symbol id="i-linkedin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M8 10.5V16M8 7.8v.01M12 16v-5.5M12 13c0-3.3 4.5-3.3 4.5 0v3"/></g></symbol><symbol id="i-box" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></g></symbol><symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.5 9 5-9 5-9-5z"/><path d="m3.5 13 8.5 4.7 8.5-4.7"/></g></symbol><symbol id="i-seal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9.5" r="6"/><path d="m9.5 9.5 1.9 1.9 3.3-3.6M8.5 14.5 7 21l5-2.5 5 2.5-1.5-6.5"/></g></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.5a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 10.5a4 4 0 0 1-.5 8z"/></g></symbol><symbol id="i-swap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h15M15.5 5 19 8.5 15.5 12M20 15.5H5M8.5 12 5 15.5 8.5 19"/></g></symbol><symbol id="i-blocks" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><path d="M16.5 4v7M13 7.5h7"/></g></symbol><symbol id="i-file" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5z"/><path d="M13.5 3v5.5H19M9 13h6M9 16.5h4"/></g></symbol><symbol id="i-lines" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5h14M5 10h9M5 14.5h14M5 19h6"/></g></symbol><symbol id="i-join" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6c6 0 5 6 10 6M4 18c6 0 5-6 10-6M4 12h16M16.5 8.5 20 12l-3.5 3.5"/></g></symbol><symbol id="i-bell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 21h4"/></g></symbol><symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol></svg>
+    <a class="skip" href="#main">Skip to the content</a>
 
-    <main>
-      <!--
-      - #SIDEBAR
-    -->
+    <div class="bar">
+      <nav class="wrap" aria-label="Sections">
+        <a class="home" href="#top">Abhinav</a>
+        <ul>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#tools">Tools</a></li>
+          <li class="wide"><a href="#apps">Apps</a></li>
+          <li class="wide"><a href="#experience">Experience</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="theme" type="button" aria-label="Switch between light and dark">
+          <svg class="icon" aria-hidden="true"><use href="#i-sun" /></svg><svg class="icon" aria-hidden="true"><use href="#i-moon" /></svg>
+        </button>
+      </nav>
+    </div>
 
-      <aside class="sidebar" data-sidebar>
-        <div class="sidebar-info">
-          <figure class="avatar-box">
-            <img src="./assets/images/my-avatar.png" alt="Abhinav" width="80" />
-          </figure>
-
-          <div class="info-content">
-            <h1 class="name" title="Abhinav">Abhinav</h1>
-
-            <p class="title">App developer</p>
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="name">
+        <div class="wrap">
+          <div class="intro">
+            <h1 id="name">Abhinav</h1>
+            <p class="role">DevOps, Flutter and backend</p>
+            <p class="lead">
+              I build the path from a commit to a running app: tested, scanned
+              and signed images, Kubernetes, GitOps and infrastructure as code.
+              I also build the apps themselves, so I know both sides of a
+              release.
+            </p>
+            <p class="actions">
+              <a class="button main" href="#projects">Projects</a>
+              <a class="button" href="./assets/resume/Abhinav-Resume.pdf"><svg class="icon" aria-hidden="true"><use href="#i-file" /></svg>Resume</a>
+              <a class="button" href="https://github.com/iabhinavrajput"><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>GitHub</a>
+              <a class="button" href="https://www.linkedin.com/in/iabhinavrajput/"><svg class="icon" aria-hidden="true"><use href="#i-linkedin" /></svg>LinkedIn</a>
+            </p>
           </div>
 
-          <button class="info_more-btn" data-sidebar-btn>
-            <span>Show Contacts</span>
-
-            <ion-icon name="chevron-down"></ion-icon>
-          </button>
+          <div class="release" data-release>
+            <h2>How a release travels</h2>
+            <ol>
+              <li data-state="done">
+                <span class="mark"><svg class="icon ok" aria-hidden="true"><use href="#i-check" /></svg><svg class="icon undo" aria-hidden="true"><use href="#i-back" /></svg></span>
+                <span class="step"><b>Commit</b> <span>one change in Git</span></span>
+                <span class="by"><img src="./assets/logos/git.svg" alt="" width="24" height="24" /></span>
+              </li>
+              <li data-state="done">
+                <span class="mark"><svg class="icon ok" aria-hidden="true"><use href="#i-check" /></svg><svg class="icon undo" aria-hidden="true"><use href="#i-back" /></svg></span>
+                <span class="step"><b>Test</b> <span>86 tests, on every pull request</span></span>
+                <span class="by"><img src="./assets/logos/githubactions.svg" alt="" width="24" height="24" /></span>
+              </li>
+              <li data-state="done">
+                <span class="mark"><svg class="icon ok" aria-hidden="true"><use href="#i-check" /></svg><svg class="icon undo" aria-hidden="true"><use href="#i-back" /></svg></span>
+                <span class="step"><b>Scan</b> <span>code and image</span></span>
+                <span class="by"><img src="./assets/logos/sonarqube.svg" alt="" width="24" height="24" /><img class="lift" src="./assets/logos/trivy.svg" alt="" width="24" height="24" /></span>
+              </li>
+              <li data-state="done">
+                <span class="mark"><svg class="icon ok" aria-hidden="true"><use href="#i-check" /></svg><svg class="icon undo" aria-hidden="true"><use href="#i-back" /></svg></span>
+                <span class="step"><b>Sign</b> <span>with a list of its contents</span></span>
+                <span class="by"><span class="neutral"><svg class="icon" aria-hidden="true"><use href="#i-seal" /></svg></span></span>
+              </li>
+              <li data-state="done">
+                <span class="mark"><svg class="icon ok" aria-hidden="true"><use href="#i-check" /></svg><svg class="icon undo" aria-hidden="true"><use href="#i-back" /></svg></span>
+                <span class="step"><b>Canary</b> <span>a share of the traffic first</span></span>
+                <span class="by"><img src="./assets/logos/argo.svg" alt="" width="24" height="24" /></span>
+              </li>
+              <li data-state="done">
+                <span class="mark"><svg class="icon ok" aria-hidden="true"><use href="#i-check" /></svg><svg class="icon undo" aria-hidden="true"><use href="#i-back" /></svg></span>
+                <span class="step"><b>Live</b> <span>on Kubernetes</span></span>
+                <span class="by"><img src="./assets/logos/kubernetes.svg" alt="" width="24" height="24" /></span>
+              </li>
+            </ol>
+            <div class="try">
+              <button type="button" data-run="good"><svg class="icon" aria-hidden="true"><use href="#i-play" /></svg>Good release</button>
+              <button type="button" data-run="broken"><svg class="icon" aria-hidden="true"><use href="#i-back" /></svg>Broken release</button>
+            </div>
+            <p class="outcome" role="status">A broken release is taken back by itself, in 21 seconds.</p>
+          </div>
         </div>
+      </section>
 
-        <div class="sidebar-info_more">
-          <div class="separator"></div>
+      <section class="numbers" aria-label="Measured results">
+        <div class="wrap">
+          <dl>
+            <div><dt>to roll back a broken release, by itself</dt><dd>21 s</dd></div>
+            <div><dt>requests failed during a good release</dt><dd>0 <small>of 1,876</small></dd></div>
+            <div><dt>requests failed while a machine was drained</dt><dd>0 <small>of 792</small></dd></div>
+            <div><dt>automatic tests on every pull request</dt><dd>86</dd></div>
+          </dl>
+          <p>The first three were measured on a local three-node Kubernetes cluster under live traffic.</p>
+        </div>
+      </section>
 
-          <ul class="contacts-list">
-            <li class="contact-item">
-              <div class="icon-box">
-                <ion-icon name="mail-outline"></ion-icon>
+      <section id="projects" aria-labelledby="h-projects">
+        <div class="wrap">
+          <header class="head reveal">
+            <h2 id="h-projects">DevOps projects</h2>
+            <p>One real app, taken from a pull request to a watched, running system.</p>
+          </header>
+
+          <div class="projects">
+            <article class="card big reveal">
+              <div class="text">
+                <h3>GitOps platform on Kubernetes</h3>
+                <p>
+                  Git decides what runs in dev, staging and production. A new
+                  version first gets a share of the traffic. If its tests
+                  fail, the old version stays.
+                </p>
+                <p class="result"><b>21 s</b> to take back a broken release, while 98% of requests still worked</p>
+                <ul class="uses" aria-label="Built with"><li title="Kubernetes"><img src="./assets/logos/kubernetes.svg" alt="Kubernetes" width="26" height="26" /></li><li title="Helm"><img class="lift" src="./assets/logos/helm.svg" alt="Helm" width="26" height="26" /></li><li title="Argo CD"><img src="./assets/logos/argocd.svg" alt="Argo CD" width="26" height="26" /></li><li title="Argo Rollouts"><img src="./assets/logos/argo.svg" alt="Argo Rollouts" width="26" height="26" /></li><li title="Terraform"><img src="./assets/logos/terraform.svg" alt="Terraform" width="26" height="26" /></li></ul>
+                <p class="status">
+                  Runs on a local cluster. The Terraform code for AWS is tested,
+                  but not applied yet.
+                </p>
+                <p class="links"><a class="out" href="https://github.com/iabhinavrajput/hisaab-bolo-platform">Code<span class="sr"> of the GitOps platform</span><svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a></p>
               </div>
+              <div class="picture">
+              <svg class="drawing" viewBox="0 0 490 300" role="img" aria-label="Git leads to Argo CD, which keeps dev, staging and production in step. In production one new copy gets traffic before the others.">
+                <path class="wire" d="M100 150h62M226 150h40M266 150V54q0-8 8-8h26M266 150h34M266 150v96q0 8 8 8h26"/>
+                <path class="flow" d="M100 150h62M226 150h40M266 150V54q0-8 8-8h26M266 150h34M266 150v96q0 8 8 8h26"/>
+                <rect class="node" x="14" y="107" width="86" height="86" rx="12"/><image href="./assets/logos/git.svg" x="38" y="118" width="38" height="38"/><text x="57" y="179" text-anchor="middle">Git</text>
+                <rect class="node" x="156" y="107" width="86" height="86" rx="12"/><image href="./assets/logos/argocd.svg" x="177" y="115" width="44" height="44"/><text x="199" y="179" text-anchor="middle">Argo CD</text>
+                <rect class="node" x="300" y="4" width="176" height="84" rx="10"/><text x="314" y="30">dev</text><rect class="pod on" x="314" y="44" width="32" height="32" rx="8"/><image href="./assets/logos/kubernetes.svg" x="319" y="49" width="22" height="22"/><rect class="pod on" x="354" y="44" width="32" height="32" rx="8"/><image href="./assets/logos/kubernetes.svg" x="359" y="49" width="22" height="22"/>
+                <rect class="node" x="300" y="108" width="176" height="84" rx="10"/><text x="314" y="134">staging</text><rect class="pod on" x="314" y="148" width="32" height="32" rx="8"/><image href="./assets/logos/kubernetes.svg" x="319" y="153" width="22" height="22"/><rect class="pod on" x="354" y="148" width="32" height="32" rx="8"/><image href="./assets/logos/kubernetes.svg" x="359" y="153" width="22" height="22"/>
+                <rect class="node" x="300" y="212" width="176" height="84" rx="10"/><text x="314" y="238">production</text><text class="note" x="463" y="238" text-anchor="end">canary</text><rect class="pod on" x="314" y="252" width="32" height="32" rx="8"/><image href="./assets/logos/kubernetes.svg" x="319" y="257" width="22" height="22"/><rect class="pod on" x="354" y="252" width="32" height="32" rx="8"/><image href="./assets/logos/kubernetes.svg" x="359" y="257" width="22" height="22"/><rect class="pod new" x="394" y="252" width="32" height="32" rx="8"/><image href="./assets/logos/kubernetes.svg" x="399" y="257" width="22" height="22"/>
+              </svg>
+              </div>
+            </article>
 
-              <div class="contact-info">
-                <p class="contact-title">Email</p>
+            <article class="card reveal">
+              <div class="picture">
+              <svg class="drawing" viewBox="0 0 412 140" role="img" aria-label="39 high-severity vulnerabilities before, 3 after"><circle class="gone" cx="26" cy="36" r="9"/><circle class="gone" cx="56" cy="36" r="9"/><circle class="gone" cx="86" cy="36" r="9"/><circle class="gone" cx="116" cy="36" r="9"/><circle class="gone" cx="146" cy="36" r="9"/><circle class="gone" cx="176" cy="36" r="9"/><circle class="gone" cx="206" cy="36" r="9"/><circle class="gone" cx="236" cy="36" r="9"/><circle class="gone" cx="266" cy="36" r="9"/><circle class="gone" cx="296" cy="36" r="9"/><circle class="gone" cx="326" cy="36" r="9"/><circle class="gone" cx="356" cy="36" r="9"/><circle class="gone" cx="386" cy="36" r="9"/><circle class="gone" cx="26" cy="70" r="9"/><circle class="gone" cx="56" cy="70" r="9"/><circle class="gone" cx="86" cy="70" r="9"/><circle class="gone" cx="116" cy="70" r="9"/><circle class="left" cx="146" cy="70" r="9"/><circle class="left" cx="176" cy="70" r="9"/><circle class="left" cx="206" cy="70" r="9"/><circle class="gone" cx="236" cy="70" r="9"/><circle class="gone" cx="266" cy="70" r="9"/><circle class="gone" cx="296" cy="70" r="9"/><circle class="gone" cx="326" cy="70" r="9"/><circle class="gone" cx="356" cy="70" r="9"/><circle class="gone" cx="386" cy="70" r="9"/><circle class="gone" cx="26" cy="104" r="9"/><circle class="gone" cx="56" cy="104" r="9"/><circle class="gone" cx="86" cy="104" r="9"/><circle class="gone" cx="116" cy="104" r="9"/><circle class="gone" cx="146" cy="104" r="9"/><circle class="gone" cx="176" cy="104" r="9"/><circle class="gone" cx="206" cy="104" r="9"/><circle class="gone" cx="236" cy="104" r="9"/><circle class="gone" cx="266" cy="104" r="9"/><circle class="gone" cx="296" cy="104" r="9"/><circle class="gone" cx="326" cy="104" r="9"/><circle class="gone" cx="356" cy="104" r="9"/><circle class="gone" cx="386" cy="104" r="9"/></svg>
+              </div>
+              <div class="text">
+                <h3>Secure CI/CD pipeline</h3>
+                <p>
+                  Tests and scans every pull request. A critical vulnerability
+                  that has a fix blocks the merge, and every released image is
+                  signed.
+                </p>
+                <p class="result"><b>39 to 3</b> high-severity vulnerabilities in the image</p>
+                <ul class="uses" aria-label="Built with"><li title="GitHub Actions"><img src="./assets/logos/githubactions.svg" alt="GitHub Actions" width="26" height="26" /></li><li title="Docker"><img src="./assets/logos/docker.svg" alt="Docker" width="26" height="26" /></li><li title="SonarQube"><img src="./assets/logos/sonarqube.svg" alt="SonarQube" width="26" height="26" /></li><li title="Trivy"><img class="lift" src="./assets/logos/trivy.svg" alt="Trivy" width="26" height="26" /></li><li title="Cosign"><span class="neutral" role="img" aria-label="Cosign"><svg class="icon" aria-hidden="true"><use href="#i-seal" /></svg></span></li></ul>
+                <p class="links"><a class="out" href="https://github.com/iabhinavrajput/hisaab-bolo/blob/main/docs/ci-pipeline.md">How it works<span class="sr"> : secure CI/CD pipeline</span><svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a></p>
+              </div>
+            </article>
 
-                <a href="mailto:abhinavtechee@gmail.com" class="contact-link"
+            <article class="card reveal">
+              <div class="picture">
+              <svg class="drawing" viewBox="0 0 412 140" aria-hidden="true">
+                <path class="grid" d="M20 30h372M20 70h372M20 110h372"/><path class="limit" d="M20 50h372"/>
+                <path class="area" d="M20 104 60 96l40 6 40-14 40 8 40-18 40 6 40-34 32-8 40 34 20 3V126H20z"/>
+                <path class="line" d="M20 104 60 96l40 6 40-14 40 8 40-18 40 6 40-34 32-8 40 34 20 3"/>
+                <circle class="peak" cx="332" cy="42" r="7"/>
+              </svg>
+              </div>
+              <div class="text">
+                <h3>Monitoring</h3>
+                <p>
+                  Metrics and logs of every copy of the app, load tests, and
+                  failures made on purpose, each with a report.
+                </p>
+                <p class="result"><b>62 s</b> from a stopped database to the message in Slack, with no saved entry lost</p>
+                <ul class="uses" aria-label="Built with"><li title="Prometheus"><img src="./assets/logos/prometheus.svg" alt="Prometheus" width="26" height="26" /></li><li title="Grafana"><img src="./assets/logos/grafana.svg" alt="Grafana" width="26" height="26" /></li><li title="Loki"><span class="neutral" role="img" aria-label="Loki"><svg class="icon" aria-hidden="true"><use href="#i-lines" /></svg></span></li><li title="Alloy"><span class="neutral" role="img" aria-label="Alloy"><svg class="icon" aria-hidden="true"><use href="#i-join" /></svg></span></li><li title="k6"><img src="./assets/logos/k6.svg" alt="k6" width="26" height="26" /></li></ul>
+                <p class="status">Runs on a local cluster, in about 850 MB of memory.</p>
+                <p class="links"><a class="out" href="https://github.com/iabhinavrajput/hisaab-bolo-monitoring">Code<span class="sr"> of the monitoring</span><svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a></p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="tools" class="tinted" aria-labelledby="h-tools">
+        <div class="wrap">
+          <header class="head reveal">
+            <h2 id="h-tools">Tools</h2>
+            <p>What I use in the projects on this page and on GitHub.</p>
+          </header>
+          <div class="group reveal">
+            <div>
+              <h3>Containers and Kubernetes</h3>
+            </div>
+            <ul class="tiles">
+              <li><img src="./assets/logos/docker.svg" alt="" width="36" height="36" /><span>Docker</span></li>
+              <li><img src="./assets/logos/docker.svg" alt="" width="36" height="36" /><span>Docker Compose</span></li>
+              <li><img src="./assets/logos/kubernetes.svg" alt="" width="36" height="36" /><span>Kubernetes</span></li>
+              <li><img class="lift" src="./assets/logos/helm.svg" alt="" width="36" height="36" /><span>Helm</span></li>
+              <li><span class="neutral"><svg class="icon" aria-hidden="true"><use href="#i-layers" /></svg></span><span>Kustomize</span></li>
+              <li><img src="./assets/logos/argocd.svg" alt="" width="36" height="36" /><span>Argo CD</span></li>
+              <li><img src="./assets/logos/argo.svg" alt="" width="36" height="36" /><span>Argo Rollouts</span></li>
+              <li><span class="neutral"><svg class="icon" aria-hidden="true"><use href="#i-box" /></svg></span><span>kind</span></li>
+            </ul>
+          </div>
+          <div class="group reveal">
+            <div>
+              <h3>CI/CD and security</h3>
+            </div>
+            <ul class="tiles">
+              <li><img src="./assets/logos/git.svg" alt="" width="36" height="36" /><span>Git</span></li>
+              <li><img src="./assets/logos/githubactions.svg" alt="" width="36" height="36" /><span>GitHub Actions</span></li>
+              <li><img src="./assets/logos/sonarqube.svg" alt="" width="36" height="36" /><span>SonarQube</span></li>
+              <li><img class="lift" src="./assets/logos/trivy.svg" alt="" width="36" height="36" /><span>Trivy</span></li>
+              <li><span class="neutral"><svg class="icon" aria-hidden="true"><use href="#i-seal" /></svg></span><span>Cosign</span></li>
+            </ul>
+          </div>
+          <div class="group reveal">
+            <div>
+              <h3>Infrastructure and monitoring</h3>
+              <p>The Terraform code for AWS is tested, but not applied yet.</p>
+            </div>
+            <ul class="tiles">
+              <li><img src="./assets/logos/terraform.svg" alt="" width="36" height="36" /><span>Terraform</span></li>
+              <li><span class="neutral"><svg class="icon" aria-hidden="true"><use href="#i-cloud" /></svg></span><span>AWS</span></li>
+              <li><img src="./assets/logos/linux.svg" alt="" width="36" height="36" /><span>Linux</span></li>
+              <li><img class="lift" src="./assets/logos/bash.svg" alt="" width="36" height="36" /><span>Bash</span></li>
+              <li><img src="./assets/logos/python.svg" alt="" width="36" height="36" /><span>Python</span></li>
+              <li><img src="./assets/logos/prometheus.svg" alt="" width="36" height="36" /><span>Prometheus</span></li>
+              <li><img src="./assets/logos/grafana.svg" alt="" width="36" height="36" /><span>Grafana</span></li>
+              <li><span class="neutral"><svg class="icon" aria-hidden="true"><use href="#i-lines" /></svg></span><span>Loki</span></li>
+              <li><span class="neutral"><svg class="icon" aria-hidden="true"><use href="#i-join" /></svg></span><span>Alloy</span></li>
+              <li><img src="./assets/logos/k6.svg" alt="" width="36" height="36" /><span>k6</span></li>
+            </ul>
+          </div>
+          <div class="group reveal">
+            <div>
+              <h3>Mobile</h3>
+            </div>
+            <ul class="tiles">
+              <li><img src="./assets/logos/flutter.svg" alt="" width="36" height="36" /><span>Flutter</span></li>
+              <li><img src="./assets/logos/dart.svg" alt="" width="36" height="36" /><span>Dart</span></li>
+              <li><img src="./assets/logos/firebase.svg" alt="" width="36" height="36" /><span>Firebase</span></li>
+              <li><span class="neutral"><svg class="icon" aria-hidden="true"><use href="#i-blocks" /></svg></span><span>GetX</span></li>
+              <li><span class="neutral"><svg class="icon" aria-hidden="true"><use href="#i-blocks" /></svg></span><span>BLoC</span></li>
+            </ul>
+          </div>
+          <div class="group reveal">
+            <div>
+              <h3>Backend and web</h3>
+            </div>
+            <ul class="tiles">
+              <li><img src="./assets/logos/nodejs.svg" alt="" width="36" height="36" /><span>Node.js</span></li>
+              <li><img class="lift" src="./assets/logos/express.svg" alt="" width="36" height="36" /><span>Express</span></li>
+              <li><img class="lift" src="./assets/logos/django.svg" alt="" width="36" height="36" /><span>Django</span></li>
+              <li><img src="./assets/logos/postgresql.svg" alt="" width="36" height="36" /><span>PostgreSQL</span></li>
+              <li><img src="./assets/logos/mongodb.svg" alt="" width="36" height="36" /><span>MongoDB</span></li>
+              <li><span class="neutral"><svg class="icon" aria-hidden="true"><use href="#i-swap" /></svg></span><span>WebSocket</span></li>
+              <li><img src="./assets/logos/react.svg" alt="" width="36" height="36" /><span>React</span></li>
+              <li><img src="./assets/logos/javascript.svg" alt="" width="36" height="36" /><span>JavaScript</span></li>
+              <li><img src="./assets/logos/typescript.svg" alt="" width="36" height="36" /><span>TypeScript</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="apps" aria-labelledby="h-apps">
+        <div class="wrap">
+          <header class="head reveal">
+            <h2 id="h-apps">Apps and backends</h2>
+            <p>The other side of a release.</p>
+          </header>
+          <ul class="apps">
+          <li class="card app reveal">
+            <ul class="uses" aria-label="Built with"><li title="Flutter"><img src="./assets/logos/flutter.svg" alt="Flutter" width="26" height="26" /></li><li title="Firebase"><img src="./assets/logos/firebase.svg" alt="Firebase" width="26" height="26" /></li></ul>
+            <h3>Spacea</h3>
+            <p>Interior design with AI. Take a photo of a room, pick a style and see the room redesigned.</p>
+            <p class="links"><a class="out" href="https://play.google.com/store/apps/details?id=com.interiordesign.kalkinso.interiorDesign">Google Play<span class="sr"> page of Spacea</span><svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a></p>
+          </li>
+          <li class="card app reveal">
+            <ul class="uses" aria-label="Built with"><li title="Flutter"><img src="./assets/logos/flutter.svg" alt="Flutter" width="26" height="26" /></li><li title="Node.js"><img src="./assets/logos/nodejs.svg" alt="Node.js" width="26" height="26" /></li><li title="Express"><img class="lift" src="./assets/logos/express.svg" alt="Express" width="26" height="26" /></li><li title="MongoDB"><img src="./assets/logos/mongodb.svg" alt="MongoDB" width="26" height="26" /></li></ul>
+            <h3>24 Car Rental</h3>
+            <p>Self-drive car rental. Find a car, book it and pay the deposit in the app.</p>
+            <p class="links"><a class="out" href="https://www.24carrental.in/">Website<span class="sr"> of 24 Car Rental</span><svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a></p>
+          </li>
+          <li class="card app reveal">
+            <ul class="uses" aria-label="Built with"><li title="Flutter"><img src="./assets/logos/flutter.svg" alt="Flutter" width="26" height="26" /></li><li title="Firebase"><img src="./assets/logos/firebase.svg" alt="Firebase" width="26" height="26" /></li></ul>
+            <h3>FXCareers</h3>
+            <p>Trading courses for a financial market institute.</p>
+            <p class="links"><a class="out" href="https://play.google.com/store/apps/details?id=com.futurefinacademy">Google Play<span class="sr"> page of FXCareers</span><svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a></p>
+          </li>
+          <li class="card app reveal">
+            <ul class="uses" aria-label="Built with"><li title="Flutter"><img src="./assets/logos/flutter.svg" alt="Flutter" width="26" height="26" /></li><li title="Firebase"><img src="./assets/logos/firebase.svg" alt="Firebase" width="26" height="26" /></li></ul>
+            <h3>YaMarkets Academy</h3>
+            <p>Trading lessons, videos and market insights.</p>
+            <p class="links"><a class="out" href="https://play.google.com/store/apps/details?id=com.yamarkets.academy">Google Play<span class="sr"> page of YaMarkets Academy</span><svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a></p>
+          </li>
+          <li class="card app reveal">
+            <ul class="uses" aria-label="Built with"><li title="Node.js"><img src="./assets/logos/nodejs.svg" alt="Node.js" width="26" height="26" /></li><li title="Express"><img class="lift" src="./assets/logos/express.svg" alt="Express" width="26" height="26" /></li><li title="PostgreSQL"><img src="./assets/logos/postgresql.svg" alt="PostgreSQL" width="26" height="26" /></li><li title="React"><img src="./assets/logos/react.svg" alt="React" width="26" height="26" /></li></ul>
+            <h3>Wage register</h3>
+            <p>Voice-first record of workers’ days and pay. The app that the projects above release.</p>
+            <p class="links"><a class="out" href="https://github.com/iabhinavrajput/hisaab-bolo">Code<span class="sr"> of Wage register</span><svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a></p>
+          </li>
+          <li class="card app reveal">
+            <ul class="uses" aria-label="Built with"><li title="Flutter"><img src="./assets/logos/flutter.svg" alt="Flutter" width="26" height="26" /></li><li title="WebSocket"><span class="neutral" role="img" aria-label="WebSocket"><svg class="icon" aria-hidden="true"><use href="#i-swap" /></svg></span></li></ul>
+            <h3>Realtime chat</h3>
+            <p>A WebSocket server and the Flutter app that talks to it.</p>
+            <p class="links"><a class="out" href="https://github.com/iabhinavrajput/websocket-chatapp-server">Server<span class="sr"> of Realtime chat</span><svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a><a class="out" href="https://github.com/iabhinavrajput/chatapp-flutter-websocket">App<span class="sr"> of Realtime chat</span><svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a></p>
+          </li>
+          <li class="card app reveal">
+            <ul class="uses" aria-label="Built with"><li title="Flutter"><img src="./assets/logos/flutter.svg" alt="Flutter" width="26" height="26" /></li><li title="GetX"><span class="neutral" role="img" aria-label="GetX"><svg class="icon" aria-hidden="true"><use href="#i-blocks" /></svg></span></li><li title="Firebase"><img src="./assets/logos/firebase.svg" alt="Firebase" width="26" height="26" /></li></ul>
+            <h3>Todo app</h3>
+            <p>Tasks that stay in step on every device, with sign-in.</p>
+            <p class="links"><a class="out" href="https://github.com/iabhinavrajput/todo_firebase">Code<span class="sr"> of Todo app</span><svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a></p>
+          </li>
+          <li class="card app reveal">
+            <ul class="uses" aria-label="Built with"><li title="Python"><img src="./assets/logos/python.svg" alt="Python" width="26" height="26" /></li><li title="Django"><img class="lift" src="./assets/logos/django.svg" alt="Django" width="26" height="26" /></li></ul>
+            <h3>Todo API</h3>
+            <p>A small REST API with Django REST Framework.</p>
+            <p class="links"><a class="out" href="https://github.com/iabhinavrajput/todo_django">Code<span class="sr"> of Todo API</span><svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a></p>
+          </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="experience" aria-labelledby="h-experience">
+        <div class="wrap">
+          <header class="head reveal">
+            <h2 id="h-experience">Experience</h2>
+          </header>
+          <ol class="timeline">
+            <li class="reveal">
+              <p class="when">Feb&nbsp;2025 &ndash; Present</p>
+              <div>
+                <h3>DevOps Engineer</h3>
+                <p class="where">Cladbe Platform LLP, Bareilly</p>
+                <ul>
+                  <li>Migrated 8 microservices from EC2 to Amazon EKS with Helm and ArgoCD, reducing deploy time from 40 to 8 minutes.</li>
+                  <li>Provisioned development, staging and production on AWS with Terraform and Terragrunt.</li>
+                  <li>Implemented observability for 25+ services, lowering recovery time from ~2 hours to ~30 minutes.</li>
+                </ul>
+              </div>
+            </li>
+            <li class="reveal">
+              <p class="when">Mar&nbsp;2024 &ndash; Feb&nbsp;2025</p>
+              <div>
+                <h3>DevOps Engineer</h3>
+                <p class="where">YAM Online Solution Pvt. Ltd., New Delhi</p>
+                <ul>
+                  <li>Automated CI/CD for 10 web and Flutter apps, moving from weekly to daily deployments.</li>
+                  <li>Containerized 15 services with Docker and introduced zero-downtime Blue-Green releases.</li>
+                </ul>
+              </div>
+            </li>
+            <li class="reveal">
+              <p class="when">Nov&nbsp;2022 &ndash; May&nbsp;2023</p>
+              <div>
+                <h3>DevOps Engineer Intern</h3>
+                <p class="where">Savin Innovation Labs Pvt. Ltd., Remote</p>
+                <ul>
+                  <li>Built Jenkins pipelines to deploy 5 applications to AWS EC2.</li>
+                  <li>Wrote Bash and Python scripts for backups and health checks.</li>
+                </ul>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="contact" class="tinted" aria-labelledby="h-contact">
+        <div class="wrap closing">
+          <div class="reveal">
+            <h2 id="h-contact">Let&rsquo;s talk</h2>
+            <p>I am based in New Delhi and open to full&#8209;time and freelance work.</p>
+          </div>
+          <ul class="contacts reveal">
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>
+              <span>Email</span>
+              <a href="mailto:abhinavtechee@gmail.com" class="contact-link"
                   >abhinavtechee@gmail.com</a
                 >
-              </div>
             </li>
-
-            <li class="contact-item">
-              <div class="icon-box">
-                <ion-icon name="phone-portrait-outline"></ion-icon>
-              </div>
-
-              <div class="contact-info">
-                <p class="contact-title">Phone</p>
-
-                <a href="tel:+919760421481" class="contact-link"
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg>
+              <span>Phone</span>
+              <a href="tel:+919760421481" class="contact-link"
                   >+91 9760421481</a
                 >
-              </div>
             </li>
-
-            <li class="contact-item">
-              <div class="icon-box">
-                <ion-icon name="calendar-outline"></ion-icon>
-              </div>
-
-              <div class="contact-info">
-                <p class="contact-title">Birthday</p>
-
-                <time datetime="1982-06-23">July 15, 2003</time>
-              </div>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-linkedin" /></svg>
+              <span>LinkedIn</span>
+              <a href="https://www.linkedin.com/in/iabhinavrajput/">iabhinavrajput</a>
             </li>
-
-            <li class="contact-item">
-              <div class="icon-box">
-                <ion-icon name="location-outline"></ion-icon>
-              </div>
-
-              <div class="contact-info">
-                <p class="contact-title">Location</p>
-
-                <address>New Delhi</address>
-              </div>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
+              <span>GitHub</span>
+              <a href="https://github.com/iabhinavrajput">iabhinavrajput</a>
             </li>
-          </ul>
-
-          <div class="separator"></div>
-
-          <ul class="social-list">
-            <li class="social-item">
-              <a
-                href="https://www.linkedin.com/in/iabhinavrajput/"
-                class="social-link"
-              >
-                <ion-icon name="logo-linkedin"></ion-icon>
-              </a>
-            </li>
-
-            <li class="social-item">
-              <a href="https://github.com/iabhinavrajput" class="social-link">
-                <ion-icon name="logo-github"></ion-icon>
-              </a>
-            </li>
-
-            <li class="social-item">
-              <a
-                href="https://www.instagram.com/abhinavrajput15_/"
-                class="social-link"
-              >
-                <ion-icon name="logo-instagram"></ion-icon>
-              </a>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-file" /></svg>
+              <span>Resume</span>
+              <a href="./assets/resume/Abhinav-Resume.pdf">Open the PDF</a>
             </li>
           </ul>
         </div>
-      </aside>
-
-      <!--
-      - #main-content
-    -->
-
-      <div class="main-content">
-        <!--
-        - #NAVBAR
-      -->
-
-        <nav class="navbar">
-          <ul class="navbar-list">
-            <li class="navbar-item">
-              <button class="navbar-link active" data-nav-link>About</button>
-            </li>
-
-            <li class="navbar-item">
-              <a
-                class="navbar-link active"
-                href="./assets/resume/abhinav_resume.pdf"
-                download="Abhinav-Resume"
-                style="color: white"
-              >
-                Resume
-              </a>
-            </li>
-
-            <li class="navbar-item">
-              <button class="navbar-link" data-nav-link>Portfolio</button>
-            </li>
-
-            <li class="navbar-item" style="display: none">
-              <button class="navbar-link" data-nav-link>Blog</button>
-            </li>
-
-            <li class="navbar-item">
-              <button class="navbar-link" data-nav-link>Contact</button>
-            </li>
-          </ul>
-        </nav>
-
-        <!--
-        - #ABOUT
-      -->
-
-        <article class="about active" data-page="about">
-          <header>
-            <h2 class="h2 article-title">About me</h2>
-          </header>
-
-          <section class="about-text">
-            <p>
-              Hello! I'm Abhinav Rajput, and I am an app developer with a strong
-              background in computer science and information technology from Dr.
-              A.P.J. Abdul Kalam Technical University. I specialize in the
-              Flutter framework. My background includes developing news
-              aggregation apps like "Daily Layers," as well as working on
-              flagship initiatives for Savin Innovation Labs and Future Fin
-              Academy. I've gained expertise in C++, Dart, Firebase, and Git
-              through these positions, with an emphasis on developing mobile
-              experiences that are interesting, useful, and user-centered.
-            </p>
-            Beyond software, I actively participate in LeetCode and HackerRank
-            challenges, contribute to hackathons and tech clubs, and am
-            dedicated to lifelong learning and problem-solving. My technological
-            base is further reinforced by my AZ-900 certification. I'm open to
-            new relationships and chances to continue inventing and having a
-            significant effect in the IT business, whether they are full-time or
-            freelancing.
-
-            <p></p>
-          </section>
-
-          <!--
-          - service
-        -->
-
-          <section class="service">
-            <h3 class="h3 service-title">What i'm doing</h3>
-
-            <ul class="service-list">
-              <li class="service-item">
-                <div class="service-icon-box">
-                  <img
-                    src="./assets/images/icon-design.svg
-                "
-                    alt="design icon"
-                    width="40"
-                  />
-                </div>
-
-                <div class="service-content-box">
-                  <h4 class="h4 service-item-title">Web design</h4>
-
-                  <p class="service-item-text">
-                    The most modern and high-quality design made at a
-                    professional level.
-                  </p>
-                </div>
-              </li>
-
-              <li class="service-item">
-                <div class="service-icon-box">
-                  <img
-                    src="./assets/images/icon-dev.svg"
-                    alt="Web development icon"
-                    width="40"
-                  />
-                </div>
-
-                <div class="service-content-box">
-                  <h4 class="h4 service-item-title">Web development</h4>
-
-                  <p class="service-item-text">
-                    High-quality development of sites at the professional level.
-                  </p>
-                </div>
-              </li>
-
-              <li class="service-item">
-                <div class="service-icon-box">
-                  <img
-                    src="./assets/images/icon-app.svg"
-                    alt="mobile app icon"
-                    width="40"
-                  />
-                </div>
-
-                <div class="service-content-box">
-                  <h4 class="h4 service-item-title">Mobile apps</h4>
-
-                  <p class="service-item-text">
-                    Professional development of applications for iOS and
-                    Android.
-                  </p>
-                </div>
-              </li>
-
-              <li class="service-item">
-                <div class="service-icon-box">
-                  <img
-                    src="./assets/images/icon-photo.svg"
-                    alt="camera icon"
-                    width="40"
-                  />
-                </div>
-
-                <div class="service-content-box">
-                  <h4 class="h4 service-item-title">Photography</h4>
-
-                  <p class="service-item-text">
-                    I make high-quality photos of any category at a professional
-                    level.
-                  </p>
-                </div>
-              </li>
-            </ul>
-          </section>
-
-          <!--
-          - testimonials
-        -->
-
-          <section class="testimonials" style="display: none">
-            <h3 class="h3 testimonials-title">Testimonials</h3>
-
-            <ul class="testimonials-list has-scrollbar">
-              <li class="testimonials-item">
-                <div class="content-card" data-testimonials-item>
-                  <figure class="testimonials-avatar-box">
-                    <img
-                      src="./assets/images/avatar-1.png"
-                      alt="Daniel lewis"
-                      width="60"
-                      data-testimonials-avatar
-                    />
-                  </figure>
-
-                  <h4
-                    class="h4 testimonials-item-title"
-                    data-testimonials-title
-                  >
-                    Daniel lewis
-                  </h4>
-
-                  <div class="testimonials-text" data-testimonials-text>
-                    <p>
-                      Richard was hired to create a corporate identity. We were
-                      very pleased with the work done. She has a lot of
-                      experience and is very concerned about the needs of
-                      client. Lorem ipsum dolor sit amet, ullamcous cididt
-                      consectetur adipiscing elit, seds do et eiusmod tempor
-                      incididunt ut laborels dolore magnarels alia.
-                    </p>
-                  </div>
-                </div>
-              </li>
-
-              <li class="testimonials-item">
-                <div class="content-card" data-testimonials-item>
-                  <figure class="testimonials-avatar-box">
-                    <img
-                      src="./assets/images/avatar-2.png"
-                      alt="Jessica miller"
-                      width="60"
-                      data-testimonials-avatar
-                    />
-                  </figure>
-
-                  <h4
-                    class="h4 testimonials-item-title"
-                    data-testimonials-title
-                  >
-                    Jessica miller
-                  </h4>
-
-                  <div class="testimonials-text" data-testimonials-text>
-                    <p>
-                      Richard was hired to create a corporate identity. We were
-                      very pleased with the work done. She has a lot of
-                      experience and is very concerned about the needs of
-                      client. Lorem ipsum dolor sit amet, ullamcous cididt
-                      consectetur adipiscing elit, seds do et eiusmod tempor
-                      incididunt ut laborels dolore magnarels alia.
-                    </p>
-                  </div>
-                </div>
-              </li>
-
-              <li class="testimonials-item">
-                <div class="content-card" data-testimonials-item>
-                  <figure class="testimonials-avatar-box">
-                    <img
-                      src="./assets/images/avatar-3.png"
-                      alt="Emily evans"
-                      width="60"
-                      data-testimonials-avatar
-                    />
-                  </figure>
-
-                  <h4
-                    class="h4 testimonials-item-title"
-                    data-testimonials-title
-                  >
-                    Emily evans
-                  </h4>
-
-                  <div class="testimonials-text" data-testimonials-text>
-                    <p>
-                      Richard was hired to create a corporate identity. We were
-                      very pleased with the work done. She has a lot of
-                      experience and is very concerned about the needs of
-                      client. Lorem ipsum dolor sit amet, ullamcous cididt
-                      consectetur adipiscing elit, seds do et eiusmod tempor
-                      incididunt ut laborels dolore magnarels alia.
-                    </p>
-                  </div>
-                </div>
-              </li>
-
-              <li class="testimonials-item">
-                <div class="content-card" data-testimonials-item>
-                  <figure class="testimonials-avatar-box">
-                    <img
-                      src="./assets/images/avatar-4.png"
-                      alt="Henry william"
-                      width="60"
-                      data-testimonials-avatar
-                    />
-                  </figure>
-
-                  <h4
-                    class="h4 testimonials-item-title"
-                    data-testimonials-title
-                  >
-                    Henry william
-                  </h4>
-
-                  <div class="testimonials-text" data-testimonials-text>
-                    <p>
-                      Richard was hired to create a corporate identity. We were
-                      very pleased with the work done. She has a lot of
-                      experience and is very concerned about the needs of
-                      client. Lorem ipsum dolor sit amet, ullamcous cididt
-                      consectetur adipiscing elit, seds do et eiusmod tempor
-                      incididunt ut laborels dolore magnarels alia.
-                    </p>
-                  </div>
-                </div>
-              </li>
-            </ul>
-          </section>
-
-          <!--
-          - testimonials modal
-        -->
-
-          <div
-            class="modal-container"
-            data-modal-container
-            style="display: none"
-          >
-            <div class="overlay" data-overlay></div>
-
-            <section class="testimonials-modal">
-              <button class="modal-close-btn" data-modal-close-btn>
-                <ion-icon name="close-outline"></ion-icon>
-              </button>
-
-              <div class="modal-img-wrapper">
-                <figure class="modal-avatar-box">
-                  <img
-                    src="./assets/images/avatar-1.png"
-                    alt="Daniel lewis"
-                    width="80"
-                    data-modal-img
-                  />
-                </figure>
-
-                <img src="./assets/images/icon-quote.svg" alt="quote icon" />
-              </div>
-
-              <div class="modal-content">
-                <h4 class="h3 modal-title" data-modal-title>Daniel lewis</h4>
-
-                <time datetime="2021-06-14">14 June, 2021</time>
-
-                <div data-modal-text>
-                  <p>
-                    Richard was hired to create a corporate identity. We were
-                    very pleased with the work done. She has a lot of experience
-                    and is very concerned about the needs of client. Lorem ipsum
-                    dolor sit amet, ullamcous cididt consectetur adipiscing
-                    elit, seds do et eiusmod tempor incididunt ut laborels
-                    dolore magnarels alia.
-                  </p>
-                </div>
-              </div>
-            </section>
-          </div>
-
-          <!--
-          - clients
-        -->
-
-          <section class="clients" style="display: none">
-            <h3 class="h3 clients-title">Clients</h3>
-
-            <ul class="clients-list has-scrollbar">
-              <li class="clients-item">
-                <a href="#">
-                  <img
-                    src="./assets/images/logo-1-color.png"
-                    alt="client logo"
-                  />
-                </a>
-              </li>
-
-              <li class="clients-item">
-                <a href="#">
-                  <img
-                    src="./assets/images/logo-2-color.png"
-                    alt="client logo"
-                  />
-                </a>
-              </li>
-
-              <li class="clients-item">
-                <a href="#">
-                  <img
-                    src="./assets/images/logo-3-color.png"
-                    alt="client logo"
-                  />
-                </a>
-              </li>
-
-              <li class="clients-item">
-                <a href="#">
-                  <img
-                    src="./assets/images/logo-4-color.png"
-                    alt="client logo"
-                  />
-                </a>
-              </li>
-
-              <li class="clients-item">
-                <a href="#">
-                  <img
-                    src="./assets/images/logo-5-color.png"
-                    alt="client logo"
-                  />
-                </a>
-              </li>
-
-              <li class="clients-item">
-                <a href="#">
-                  <img
-                    src="./assets/images/logo-6-color.png"
-                    alt="client logo"
-                  />
-                </a>
-              </li>
-            </ul>
-          </section>
-        </article>
-
-        <!--
-        - #RESUME
-      -->
-
-        <article class="resume" data-page="resume" style="display: none">
-          <header>
-            <h2 class="h2 article-title">Resume</h2>
-          </header>
-
-          <section class="timeline">
-            <div class="title-wrapper">
-              <div class="icon-box">
-                <ion-icon name="book-outline"></ion-icon>
-              </div>
-
-              <h3 class="h3">Education</h3>
-            </div>
-
-            <ol class="timeline-list">
-              <li class="timeline-item">
-                <h4 class="h4 timeline-item-title">
-                  University school of the arts
-                </h4>
-
-                <span>2007 — 2008</span>
-
-                <p class="timeline-text">
-                  Nemo enims ipsam voluptatem, blanditiis praesentium voluptum
-                  delenit atque corrupti, quos dolores et quas molestias
-                  exceptur.
-                </p>
-              </li>
-
-              <li class="timeline-item">
-                <h4 class="h4 timeline-item-title">New york academy of art</h4>
-
-                <span>2006 — 2007</span>
-
-                <p class="timeline-text">
-                  Ratione voluptatem sequi nesciunt, facere quisquams facere
-                  menda ossimus, omnis voluptas assumenda est omnis..
-                </p>
-              </li>
-
-              <li class="timeline-item">
-                <h4 class="h4 timeline-item-title">
-                  High school of art and design
-                </h4>
-
-                <span>2002 — 2004</span>
-
-                <p class="timeline-text">
-                  Duis aute irure dolor in reprehenderit in voluptate, quila
-                  voluptas mag odit aut fugit, sed consequuntur magni dolores
-                  eos.
-                </p>
-              </li>
-            </ol>
-          </section>
-
-          <section class="timeline">
-            <div class="title-wrapper">
-              <div class="icon-box">
-                <ion-icon name="book-outline"></ion-icon>
-              </div>
-
-              <h3 class="h3">Experience</h3>
-            </div>
-
-            <ol class="timeline-list">
-              <li class="timeline-item">
-                <h4 class="h4 timeline-item-title">Creative director</h4>
-
-                <span>2015 — Present</span>
-
-                <p class="timeline-text">
-                  Nemo enim ipsam voluptatem blanditiis praesentium voluptum
-                  delenit atque corrupti, quos dolores et qvuas molestias
-                  exceptur.
-                </p>
-              </li>
-
-              <li class="timeline-item">
-                <h4 class="h4 timeline-item-title">Art director</h4>
-
-                <span>2013 — 2015</span>
-
-                <p class="timeline-text">
-                  Nemo enims ipsam voluptatem, blanditiis praesentium voluptum
-                  delenit atque corrupti, quos dolores et quas molestias
-                  exceptur.
-                </p>
-              </li>
-
-              <li class="timeline-item">
-                <h4 class="h4 timeline-item-title">Web designer</h4>
-
-                <span>2010 — 2013</span>
-
-                <p class="timeline-text">
-                  Nemo enims ipsam voluptatem, blanditiis praesentium voluptum
-                  delenit atque corrupti, quos dolores et quas molestias
-                  exceptur.
-                </p>
-              </li>
-            </ol>
-          </section>
-
-          <section class="skill">
-            <h3 class="h3 skills-title">My skills</h3>
-
-            <ul class="skills-list content-card">
-              <li class="skills-item">
-                <div class="title-wrapper">
-                  <h5 class="h5">Web design</h5>
-                  <data value="80">80%</data>
-                </div>
-
-                <div class="skill-progress-bg">
-                  <div class="skill-progress-fill" style="width: 80%"></div>
-                </div>
-              </li>
-
-              <li class="skills-item">
-                <div class="title-wrapper">
-                  <h5 class="h5">Graphic design</h5>
-                  <data value="70">70%</data>
-                </div>
-
-                <div class="skill-progress-bg">
-                  <div class="skill-progress-fill" style="width: 70%"></div>
-                </div>
-              </li>
-
-              <li class="skills-item">
-                <div class="title-wrapper">
-                  <h5 class="h5">Branding</h5>
-                  <data value="90">90%</data>
-                </div>
-
-                <div class="skill-progress-bg">
-                  <div class="skill-progress-fill" style="width: 90%"></div>
-                </div>
-              </li>
-
-              <li class="skills-item">
-                <div class="title-wrapper">
-                  <h5 class="h5">WordPress</h5>
-                  <data value="50">50%</data>
-                </div>
-
-                <div class="skill-progress-bg">
-                  <div class="skill-progress-fill" style="width: 50%"></div>
-                </div>
-              </li>
-            </ul>
-          </section>
-        </article>
-
-        <!--
-        - #PORTFOLIO
-      -->
-
-        <article class="portfolio" data-page="portfolio">
-          <header>
-            <h2 class="h2 article-title">Portfolio</h2>
-          </header>
-
-          <section class="projects">
-            <ul class="filter-list">
-              <li class="filter-item" style="display: none">
-                <button class="active" data-filter-btn>All</button>
-              </li>
-
-              <li class="filter-item" style="display: none">
-                <button data-filter-btn>Web design</button>
-              </li>
-
-              <li class="filter-item">
-                <button data-filter-btn>Applications</button>
-              </li>
-
-              <li class="filter-item" style="display: none">
-                <button data-filter-btn>Web development</button>
-              </li>
-            </ul>
-
-            <div class="filter-select-box">
-              <button class="filter-select" data-select style="display: none">
-                <div class="select-value" data-selecct-value>
-                  Select category
-                </div>
-
-                <div class="select-icon">
-                  <ion-icon name="chevron-down"></ion-icon>
-                </div>
-              </button>
-
-              <ul class="select-list">
-                <li class="select-item">
-                  <button data-select-item>All</button>
-                </li>
-
-                <li class="select-item">
-                  <button data-select-item>Web design</button>
-                </li>
-
-                <li class="select-item">
-                  <button data-select-item>Applications</button>
-                </li>
-
-                <li class="select-item">
-                  <button data-select-item>Web development</button>
-                </li>
-              </ul>
-            </div>
-
-            <ul class="project-list">
-              <!-- <li class="project-item  active" data-filter-item data-category="web development">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-1.jpg" alt="finance" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Finance</h3>
-
-                <p class="project-category">Web development</p>
-
-              </a>
-            </li> -->
-              <!-- 
-            <li class="project-item  active" data-filter-item data-category="web development">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-2.png" alt="orizon" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Orizon</h3>
-
-                <p class="project-category">Web development</p>
-
-              </a>
-            </li> -->
-
-              <!-- <li class="project-item  active" data-filter-item data-category="web design">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-3.jpg" alt="fundo" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Fundo</h3>
-
-                <p class="project-category">Web design</p>
-
-              </a>
-            </li> -->
-
-              <li
-                class="project-item active"
-                data-filter-item
-                data-category="applications"
-              >
-                <a
-                  href="https://play.google.com/store/apps/details?id=com.futurefinacademy"
-                >
-                  <figure class="project-img">
-                    <div class="project-item-icon-box">
-                      <ion-icon name="eye-outline"></ion-icon>
-                    </div>
-
-                    <img
-                      src="./assets/images/project-4.png"
-                      alt="FXCareers"
-                      loading="lazy"
-                    />
-                  </figure>
-
-                  <h3 class="project-title">FXCareers</h3>
-
-                  <p class="project-category">Applications</p>
-                </a>
-              </li>
-
-              <li
-                class="project-item active"
-                data-filter-item
-                data-category="applications"
-              >
-                <a
-                  href="https://play.google.com/store/apps/details?id=com.futurefinacademy"
-                >
-                  <figure class="project-img">
-                    <div class="project-item-icon-box">
-                      <ion-icon name="eye-outline"></ion-icon>
-                    </div>
-
-                    <img
-                      src="./assets/images/project-4.png"
-                      alt="FXCareers"
-                      loading="lazy"
-                    />
-                  </figure>
-
-                  <h3 class="project-title">FXCareers AE</h3>
-
-                  <p class="project-category">Applications</p>
-                </a>
-              </li>
-
-              <li
-                class="project-item active"
-                data-filter-item
-                data-category="applications"
-              >
-                <a
-                  href="https://play.google.com/store/apps/details?id=com.futurefinacademy"
-                >
-                  <figure class="project-img">
-                    <div class="project-item-icon-box">
-                      <ion-icon name="eye-outline"></ion-icon>
-                    </div>
-
-                    <img
-                      src="./assets/images/project-4.png"
-                      alt="FXCareers"
-                      loading="lazy"
-                    />
-                  </figure>
-
-                  <h3 class="project-title">NXEducation</h3>
-
-                  <p class="project-category">Applications</p>
-                </a>
-              </li>
-
-              <!-- <li class="project-item  active" data-filter-item data-category="web design">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-5.png" alt="dsm." loading="lazy">
-                </figure>
-
-                <h3 class="project-title">DSM.</h3>
-
-                <p class="project-category">Web design</p>
-
-              </a>
-            </li> -->
-
-              <!-- <li class="project-item  active" data-filter-item data-category="web design">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-6.png" alt="metaspark" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">MetaSpark</h3>
-
-                <p class="project-category">Web design</p>
-
-              </a>
-            </li> -->
-
-              <!-- <li class="project-item  active" data-filter-item data-category="web development">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-7.png" alt="summary" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Summary</h3>
-
-                <p class="project-category">Web development</p>
-
-              </a>
-            </li> -->
-
-              <li
-                class="project-item active"
-                data-filter-item
-                data-category="applications"
-              >
-                <a
-                  href="https://play.google.com/store/apps/details?id=com.yamarkets.academy"
-                >
-                  <figure class="project-img">
-                    <div class="project-item-icon-box">
-                      <ion-icon name="eye-outline"></ion-icon>
-                    </div>
-
-                    <img
-                      src="./assets/images/project-8.jpg"
-                      alt="YaMarkets Academy"
-                      loading="lazy"
-                    />
-                  </figure>
-
-                  <h3 class="project-title">YaMarkets Academy</h3>
-
-                  <p class="project-category">Applications</p>
-                </a>
-              </li>
-
-              <!-- <li class="project-item  active" data-filter-item data-category="web development">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-9.png" alt="arrival" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Arrival</h3>
-
-                <p class="project-category">Web development</p>
-
-              </a>
-            </li> -->
-            </ul>
-          </section>
-        </article>
-
-        <!--
-        - #BLOG
-      -->
-
-        <article class="blog" data-page="blog">
-          <header>
-            <h2 class="h2 article-title">Blog</h2>
-          </header>
-
-          <section class="blog-posts">
-            <ul class="blog-posts-list">
-              <li class="blog-post-item">
-                <a href="#">
-                  <figure class="blog-banner-box">
-                    <img
-                      src="./assets/images/blog-1.jpg"
-                      alt="Design conferences in 2022"
-                      loading="lazy"
-                    />
-                  </figure>
-
-                  <div class="blog-content">
-                    <div class="blog-meta">
-                      <p class="blog-category">Design</p>
-
-                      <span class="dot"></span>
-
-                      <time datetime="2022-02-23">Fab 23, 2022</time>
-                    </div>
-
-                    <h3 class="h3 blog-item-title">
-                      Design conferences in 2022
-                    </h3>
-
-                    <p class="blog-text">
-                      Veritatis et quasi architecto beatae vitae dicta sunt,
-                      explicabo.
-                    </p>
-                  </div>
-                </a>
-              </li>
-
-              <li class="blog-post-item">
-                <a href="#">
-                  <figure class="blog-banner-box">
-                    <img
-                      src="./assets/images/blog-2.jpg"
-                      alt="Best fonts every designer"
-                      loading="lazy"
-                    />
-                  </figure>
-
-                  <div class="blog-content">
-                    <div class="blog-meta">
-                      <p class="blog-category">Design</p>
-
-                      <span class="dot"></span>
-
-                      <time datetime="2022-02-23">Fab 23, 2022</time>
-                    </div>
-
-                    <h3 class="h3 blog-item-title">
-                      Best fonts every designer
-                    </h3>
-
-                    <p class="blog-text">
-                      Sed ut perspiciatis, nam libero tempore, cum soluta nobis
-                      est eligendi.
-                    </p>
-                  </div>
-                </a>
-              </li>
-
-              <li class="blog-post-item">
-                <a href="#">
-                  <figure class="blog-banner-box">
-                    <img
-                      src="./assets/images/blog-3.jpg"
-                      alt="Design digest #80"
-                      loading="lazy"
-                    />
-                  </figure>
-
-                  <div class="blog-content">
-                    <div class="blog-meta">
-                      <p class="blog-category">Design</p>
-
-                      <span class="dot"></span>
-
-                      <time datetime="2022-02-23">Fab 23, 2022</time>
-                    </div>
-
-                    <h3 class="h3 blog-item-title">Design digest #80</h3>
-
-                    <p class="blog-text">
-                      Excepteur sint occaecat cupidatat no proident, quis
-                      nostrum exercitationem ullam corporis suscipit.
-                    </p>
-                  </div>
-                </a>
-              </li>
-
-              <li class="blog-post-item">
-                <a href="#">
-                  <figure class="blog-banner-box">
-                    <img
-                      src="./assets/images/blog-4.jpg"
-                      alt="UI interactions of the week"
-                      loading="lazy"
-                    />
-                  </figure>
-
-                  <div class="blog-content">
-                    <div class="blog-meta">
-                      <p class="blog-category">Design</p>
-
-                      <span class="dot"></span>
-
-                      <time datetime="2022-02-23">Fab 23, 2022</time>
-                    </div>
-
-                    <h3 class="h3 blog-item-title">
-                      UI interactions of the week
-                    </h3>
-
-                    <p class="blog-text">
-                      Enim ad minim veniam, consectetur adipiscing elit, quis
-                      nostrud exercitation ullamco laboris nisi.
-                    </p>
-                  </div>
-                </a>
-              </li>
-
-              <li class="blog-post-item">
-                <a href="#">
-                  <figure class="blog-banner-box">
-                    <img
-                      src="./assets/images/blog-5.jpg"
-                      alt="The forgotten art of spacing"
-                      loading="lazy"
-                    />
-                  </figure>
-
-                  <div class="blog-content">
-                    <div class="blog-meta">
-                      <p class="blog-category">Design</p>
-
-                      <span class="dot"></span>
-
-                      <time datetime="2022-02-23">Fab 23, 2022</time>
-                    </div>
-
-                    <h3 class="h3 blog-item-title">
-                      The forgotten art of spacing
-                    </h3>
-
-                    <p class="blog-text">
-                      Maxime placeat, sed do eiusmod tempor incididunt ut labore
-                      et dolore magna aliqua.
-                    </p>
-                  </div>
-                </a>
-              </li>
-
-              <li class="blog-post-item">
-                <a href="#">
-                  <figure class="blog-banner-box">
-                    <img
-                      src="./assets/images/blog-6.jpg"
-                      alt="Design digest #79"
-                      loading="lazy"
-                    />
-                  </figure>
-
-                  <div class="blog-content">
-                    <div class="blog-meta">
-                      <p class="blog-category">Design</p>
-
-                      <span class="dot"></span>
-
-                      <time datetime="2022-02-23">Fab 23, 2022</time>
-                    </div>
-
-                    <h3 class="h3 blog-item-title">Design digest #79</h3>
-
-                    <p class="blog-text">
-                      Optio cumque nihil impedit uo minus quod maxime placeat,
-                      velit esse cillum.
-                    </p>
-                  </div>
-                </a>
-              </li>
-            </ul>
-          </section>
-        </article>
-
-        <!--
-        - #CONTACT
-      -->
-
-        <article class="contact" data-page="contact">
-          <header>
-            <h2 class="h2 article-title">Contact</h2>
-          </header>
-
-          <section class="mapbox" data-mapbox style="display: none">
-            <figure style="display: none">
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d199666.5651251294!2d-121.58334177520186!3d38.56165006739519!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x809ac672b28397f9%3A0x921f6aaa74197fdb!2sSacramento%2C%20CA%2C%20USA!5e0!3m2!1sen!2sbd!4v1647608789441!5m2!1sen!2sbd"
-                width="400"
-                height="300"
-                loading="lazy"
-              ></iframe>
-            </figure>
-          </section>
-
-          <section class="contact-form">
-            <h3 class="h3 form-title">Contact Form</h3>
-
-            <form id="contactForm" class="form" onsubmit="sendEmail(event)">
-              <div class="input-wrapper">
-                <input
-                  type="text"
-                  name="fullname"
-                  class="form-input"
-                  placeholder="Full name"
-                  required
-                  data-form-input
-                />
-                <input
-                  type="email"
-                  name="email"
-                  class="form-input"
-                  placeholder="Email address"
-                  required
-                  data-form-input
-                />
-              </div>
-              <textarea
-                name="message"
-                class="form-input"
-                placeholder="Your Message"
-                required
-                data-form-input
-              ></textarea>
-              <button
-                id="submitButton"
-                class="form-btn"
-                type="submit"
-                data-form-btn
-              >
-                <ion-icon name="paper-plane"></ion-icon>
-                <span>Send Message</span>
-              </button>
-            </form>
-
-            <!-- php -->
-
-            <!-- <form id="contactForm" class="form" onsubmit="sendEmail(event)">
-            <div class="input-wrapper">
-              <input type="text" name="fullname" class="form-input" placeholder="Full name" required data-form-input>
-              <input type="email" name="email" class="form-input" placeholder="Email address" required data-form-input>
-            </div>
-            <textarea name="message" class="form-input" placeholder="Your Message" required data-form-input></textarea>
-            <button id="submitButton" class="form-btn" type="submit" data-form-btn>
-              <ion-icon name="paper-plane"></ion-icon>
-              <span>Send Message</span>
-            </button>
-          </form> -->
-
-            <!-- <form action="send_mail.php" method="post" class="form" data-form>
-
-            <div class="input-wrapper">
-              <input type="text" name="fullname" class="form-input" placeholder="Full name" required data-form-input>
-              <input type="email" name="email" class="form-input" placeholder="Email address" required data-form-input>
-            </div>
-          
-            <textarea name="message" class="form-input" placeholder="Your Message" required data-form-input></textarea>
-          
-            <button class="form-btn" type="submit" data-form-btn>
-              <ion-icon name="paper-plane"></ion-icon>
-              <span>Send Message</span>
-            </button>
-          
-          </form> -->
-          </section>
-        </article>
-      </div>
+      </section>
     </main>
-
-    <!--
-    - custom js link
-  -->
-    <script src="./assets/js/script.js"></script>
-
-    <!--
-    - ionicon link
-  -->
-    <script
-      type="module"
-      src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"
-    ></script>
-    <script
-      nomodule
-      src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"
-    ></script>
   </body>
 </html>
