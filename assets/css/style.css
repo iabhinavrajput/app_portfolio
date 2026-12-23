@@ -562,6 +562,10 @@ main > section[aria-labelledby^="h-"] {
   grid-template-columns: 1fr 1.15fr;
 }
 
+.projects .flip {
+  grid-template-columns: 1.15fr 1fr;
+}
+
 .text {
   display: flex;
   flex-direction: column;
@@ -668,6 +672,12 @@ main > section[aria-labelledby^="h-"] {
   border-left: 1px solid var(--line);
 }
 
+.flip .picture {
+  order: -1;
+  border-left: 0;
+  border-right: 1px solid var(--line);
+}
+
 .drawing {
   width: 100%;
   height: auto;
@@ -719,6 +729,16 @@ main > section[aria-labelledby^="h-"] {
   fill: var(--green-soft);
   stroke: var(--green);
   stroke-width: 1.5;
+}
+
+.drawing use {
+  color: var(--green);
+}
+
+.slot {
+  stroke: var(--green);
+  stroke-width: 2;
+  stroke-linecap: round;
 }
 
 .pod.new {
@@ -1028,6 +1048,7 @@ main > #experience[aria-labelledby] {
 @media (max-width: 58rem) {
   .hero .wrap,
   .projects .big,
+  .projects .flip,
   .closing {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1043,7 +1064,7 @@ main > #experience[aria-labelledby] {
 
   .big .picture {
     order: -1;
-    border-left: 0;
+    border-inline: 0;
     border-bottom: 1px solid var(--line);
   }
 

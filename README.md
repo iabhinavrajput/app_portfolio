@@ -16,6 +16,7 @@ My portfolio: DevOps projects with measured results, and the Flutter apps and ba
 | [GitOps platform](https://github.com/iabhinavrajput/hisaab-bolo-platform) | A broken release is taken back by itself in 21 s |
 | [Secure CI/CD pipeline](https://github.com/iabhinavrajput/hisaab-bolo/blob/main/docs/ci-pipeline.md) | High-severity vulnerabilities in the image went from 39 to 3 |
 | [Monitoring](https://github.com/iabhinavrajput/hisaab-bolo-monitoring) | When the database stopped, the alert was in Slack after 62 s, and no saved entry was lost |
+| [Flutter mobile CI/CD](https://github.com/iabhinavrajput/flutter-mobile-cicd) | A merged change reaches the testers in under 7 minutes |
 
 - **Tools, apps, experience, resume and contact.**
 
