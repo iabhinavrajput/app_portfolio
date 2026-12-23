@@ -841,19 +841,11 @@ main > section[aria-labelledby^="h-"] {
 
 /* ---------- apps */
 
-/* Three published apps on the first row, four with public code on the second */
+/* Four product apps on the first row, four with public code on the second */
 .apps {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1.25rem;
-}
-
-.apps > li {
-  grid-column: span 3;
-}
-
-.apps > li:nth-child(-n + 3) {
-  grid-column: span 4;
 }
 
 .app {
@@ -1088,14 +1080,6 @@ main > #experience[aria-labelledby] {
 
   .apps {
     grid-template-columns: 1fr 1fr;
-  }
-
-  .apps > li:nth-child(n) {
-    grid-column: auto;
-  }
-
-  .apps > li:first-child {
-    grid-column: 1 / -1;
   }
 }
 
