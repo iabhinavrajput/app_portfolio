@@ -619,15 +619,6 @@ main > section[aria-labelledby^="h-"] {
   line-height: 1.5;
 }
 
-.text .work {
-  align-self: flex-start;
-  padding: 0.25rem 0.75rem;
-  background: var(--amber-soft);
-  border-radius: 6px;
-  color: var(--amber);
-  font-weight: 500;
-}
-
 .card .links {
   display: flex;
   gap: 1.25rem;
